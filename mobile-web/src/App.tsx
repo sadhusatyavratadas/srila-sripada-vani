@@ -227,7 +227,7 @@ export function App() {
     paksha: 'Kṛṣṇa Pakṣa',
     tithi: 'Ṣaṣṭhī / Saptamī',
     vaishnavaMonth: 'Nārāyaṇa (Pauṣa)',
-    gaurabdaYear: 'Gaurābda 540',
+    gaurabdaYear: 'Gaurabda 540',
     isEkadashi: false,
     paranaWindow: '06:42 am – 10:18 am (on Dvādaśī)',
     upcomingEvents: [
@@ -1049,14 +1049,14 @@ const loadTodayAndArchive = async (qStr = '') => {
               {panchang && (
                 <div style={{ ...cardStyle, marginBottom: '12px' }}>
                   <div style={{ fontFamily: "'Noto Serif', serif", fontSize: '15px', fontWeight: 600, color: activePalette.accent, marginBottom: '8px' }}>
-                    Gauḍīya Vaiṣṇava Pañcāṅga
+                    Gaudiya Vaishnava Panchanga
                   </div>
                   <TimingRow label="Pakṣa" value={panchang.paksha} accent={activePalette.accent} />
                   <TimingRow label="Tithi" value={panchang.tithi} accent={activePalette.accent} />
                   <TimingRow label="Vaiṣṇava Month" value={panchang.vaishnavaMonth} accent={activePalette.accent} />
-                  <TimingRow label="Gaurābda Year" value={panchang.gaurabdaYear} accent={activePalette.accent} />
+                  <TimingRow label="Gaurabda Year" value={panchang.gaurabdaYear} accent={activePalette.accent} />
                   {panchang.isEkadashi && panchang.paranaWindow && (
-                    <TimingRow label="Ekādaśī Pāraṇa (Break Fast)" value={panchang.paranaWindow} accent={activePalette.accent} />
+                    <TimingRow label="Ekadasi Parana (Break Fast)" value={panchang.paranaWindow} accent={activePalette.accent} />
                   )}
                 </div>
               )}
@@ -1066,7 +1066,7 @@ const loadTodayAndArchive = async (qStr = '') => {
                   <div style={{ fontFamily: "'Noto Serif', serif", fontSize: '15px', fontWeight: 600, color: activePalette.accent, marginBottom: '8px' }}>
                     Gayatri Windows ({SACRED_LOCATIONS[prefs.locIndex].name})
                   </div>
-                  <TimingRow label="Brāhma Muhūrta" value={toAmPm(timings.brahmaMuhurtaStart)} accent={activePalette.accent} />
+                  <TimingRow label="Brahma Muhurta" value={toAmPm(timings.brahmaMuhurtaStart)} accent={activePalette.accent} />
                   <TimingRow label="Prātaḥ Sandhyā" value={formatWindowAmPm(timings.pratahSandhyaWindow)} accent={activePalette.accent} />
                   <TimingRow label="Madhyāhna Sandhyā" value={formatWindowAmPm(timings.madhyahnaSandhyaWindow)} accent={activePalette.accent} />
                   <TimingRow label="Sāyaṁ Sandhyā" value={formatWindowAmPm(timings.sayamSandhyaWindow)} accent={activePalette.accent} />
@@ -1090,7 +1090,7 @@ const loadTodayAndArchive = async (qStr = '') => {
                       const dpCheck = computeDayPanchang(calendarYear, calendarMonthIdx, d, loc.lat, loc.lon);
                       if (dpCheck.tithi === 'Ekādaśī') {
                         return [{
-                          title: 'Ekādaśī (Fast from grains & beans)',
+                          title: 'Ekadasi (Fast from grains & beans)',
                           date: `${mName} ${d}, ${calendarYear}`,
                           tithi: `${dpCheck.paksha}, ${dpCheck.tithi}`,
                           month: mShort,
@@ -1117,13 +1117,13 @@ const loadTodayAndArchive = async (qStr = '') => {
                             {selectedCalendarDay} {mName} {calendarYear}, {dowLabel}
                           </div>
                           <div style={{ fontSize: '12px', color: '#6E7772', marginBottom: '12px' }}>
-                            Gaurābda {calendarYear - 1486} • {loc.name}
+                            Gaurabda {calendarYear - 1486} • {loc.name}
                           </div>
                           <div style={{ marginBottom: '12px', borderTop: '1px solid #EFECE3', paddingTop: '6px' }}>
                             <TimingRow label="Pakṣa" value={dp.paksha} accent={activePalette.accent} />
                             <TimingRow label="Tithi" value={dp.tithi} accent={activePalette.accent} />
                             <TimingRow label="Nakṣatra" value={dp.nakshatra} accent={activePalette.accent} />
-                            <TimingRow label="Brāhma Muhūrta" value={dp.brahmaMuhurta} accent={activePalette.accent} />
+                            <TimingRow label="Brahma Muhurta" value={dp.brahmaMuhurta} accent={activePalette.accent} />
                             <TimingRow label="Sunrise" value={dp.sunrise} accent={activePalette.accent} />
                             <TimingRow label="Noon" value={dp.noon} accent={activePalette.accent} />
                             <TimingRow label="Sunset" value={dp.sunset} accent={activePalette.accent} />
@@ -1135,7 +1135,7 @@ const loadTodayAndArchive = async (qStr = '') => {
                                 <div style={{ fontSize: '12px', opacity: 0.9, marginTop: '3px' }}>{ev.tithi} • {ev.category}</div>
                                 {ev.category === 'Ekadashi' && (
                                   <div style={{ fontSize: '11px', marginTop: '6px', fontWeight: 600 }}>
-                                    Pāraṇa ({loc.name}): {dp.sunrise} – 10:15 am (next morning)
+                                    Parana ({loc.name}): {dp.sunrise} – 10:15 am (next morning)
                                   </div>
                                 )}
                               </div>
@@ -1169,7 +1169,7 @@ const loadTodayAndArchive = async (qStr = '') => {
                             <div style={{ fontFamily: "'Noto Serif', serif", fontSize: '15px', fontWeight: 700, color: '#8C1D18' }}>
                               {mName.toUpperCase()} {calendarYear}
                             </div>
-                            <div style={{ fontSize: '11px', color: '#6E7772' }}>Gaurābda {calendarYear - 1486}</div>
+                            <div style={{ fontSize: '11px', color: '#6E7772' }}>Gaurabda {calendarYear - 1486}</div>
                           </div>
                           <button
                             type="button"
@@ -1232,7 +1232,7 @@ const loadTodayAndArchive = async (qStr = '') => {
                           })}
                         </div>
                         <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', marginTop: '10px', fontSize: '10px', color: '#6E7772' }}>
-                          <span><span style={{ display: 'inline-block', width: '7px', height: '7px', borderRadius: '50%', background: '#D97706', marginRight: '4px' }} />Ekādaśī</span>
+                          <span><span style={{ display: 'inline-block', width: '7px', height: '7px', borderRadius: '50%', background: '#D97706', marginRight: '4px' }} />Ekadasi</span>
                           <span><span style={{ display: 'inline-block', width: '7px', height: '7px', borderRadius: '50%', background: '#B91C1C', marginRight: '4px' }} />Lord</span>
                           <span><span style={{ display: 'inline-block', width: '7px', height: '7px', borderRadius: '50%', background: '#15803D', marginRight: '4px' }} />Ācārya</span>
                           <span><span style={{ display: 'inline-block', width: '7px', height: '7px', borderRadius: '50%', background: '#6B7280', marginRight: '4px' }} />Festival</span>
@@ -1244,7 +1244,7 @@ const loadTodayAndArchive = async (qStr = '') => {
 
                 <div style={{ ...cardStyle }}>
                   <div style={{ fontSize: '13px', fontWeight: 700, color: activePalette.accent, marginBottom: '4px' }}>
-                    Gauḍīya Vaiṣṇava &amp; Traditional Pañcāṅgam
+                    Gaudiya Vaishnava &amp; Traditional Panchangam
                   </div>
                   <div style={{ fontSize: '11px', color: '#5A635E', lineHeight: 1.55 }}>
                     Dates follow the <strong>Gauḍīya Vaiṣṇava (Gaurābda 540–541)</strong> calendar. Traditional Pañcāṅgam (Śrī Sampradāya / Smārta) Ekādaśī fasting dates may occasionally differ by one day based on sunrise tithi rules.
