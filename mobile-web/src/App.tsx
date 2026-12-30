@@ -660,7 +660,7 @@ const loadTodayAndArchive = async (qStr = '') => {
             His Divine Grace Bhaktisvarupa Damodara Swami (Dr. T. D. Singh)
           </div>
           <button
-            onClick={() => { loadTodayAndArchive(searchQuery); loadGayatri(prefs.locIndex); }}
+            onClick={() => window.location.reload()}
             title="Refresh"
             style={{ position: 'absolute', right: '14px', top: '18px', background: 'transparent', border: 'none', color: '#FAF6EE', cursor: 'pointer' }}
           >
