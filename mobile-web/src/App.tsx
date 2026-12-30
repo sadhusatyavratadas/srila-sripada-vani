@@ -226,18 +226,24 @@ export function App() {
     attributionText: '',
   });
   const [observanceNote, setObservanceNote] = useState<string | null>(null);
-  const [panchang, setPanchang] = useState<PanchangSummary | null>({
-    paksha: 'Kṛṣṇa Pakṣa',
-    tithi: 'Ṣaṣṭhī / Saptamī',
-    vaishnavaMonth: 'Nārāyaṇa (Pauṣa)',
-    gaurabdaYear: 'Gaurabda 540',
-    isEkadashi: false,
-    paranaWindow: '06:42 am – 10:18 am (on Dvādaśī)',
-    upcomingEvents: [
-      { title: 'Saphalā Ekādaśī', date: '2027-01-03', eventType: 'Ekādaśī', paranaWindow: '06:42 am – 10:18 am' },
-      { title: 'Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura — Disappearance', date: '2027-01-07', eventType: 'Disappearance', paranaWindow: null },
-      { title: 'Putradā Ekādaśī', date: '2027-01-18', eventType: 'Ekādaśī', paranaWindow: '06:44 am – 10:21 am' },
-      { title: 'Śrī Advaita Ācārya — Appearance', date: '2027-01-25', eventType: 'Appearance', paranaWindow: null },
+  const [panchang, setPanchang] = useState<PanchangSummary | null>(() => {
+    const now = new Date();
+    const dp = computeDayPanchang(now.getFullYear(), now.getMonth() + 1, now.getDate(), 17.385, 78.4867);
+    return {
+      paksha: dp.paksha,
+      tithi: dp.tithi,
+      vaishnavaMonth: 'Narayana (Pausa)',
+      gaurabdaYear: `Gaurabda ${now.getFullYear() - 1486}`,
+      isEkadashi: dp.tithi === 'Ekadasi' || dp.tithi === 'Ekādaśī',
+      paranaWindow: (dp.tithi === 'Ekadasi' || dp.tithi === 'Ekādaśī') ? `${dp.sunrise} – 10:15 am` : null,
+      upcomingEvents: [
+        { title: 'Saphala Ekadasi', date: '2027-01-03', eventType: 'Ekadasi', paranaWindow: '06:42 am – 10:18 am' },
+        { title: 'Srila Bhaktisiddhanta Sarasvati Thakura — Disappearance', date: '2027-01-07', eventType: 'Disappearance', paranaWindow: null },
+        { title: 'Putrada Ekadasi', date: '2027-01-18', eventType: 'Ekadasi', paranaWindow: '06:44 am – 10:21 am' },
+        { title: 'Sri Advaita Acarya — Appearance', date: '2027-01-25', eventType: 'Appearance', paranaWindow: null },
+      ]
+    };
+  });
       { title: 'Nityānanda Trayodaśī (Lord Nityānanda Appearance)', date: '2027-02-01', eventType: 'Appearance', paranaWindow: null },
     ],
   });
