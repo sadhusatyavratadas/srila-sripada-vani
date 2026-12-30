@@ -582,12 +582,13 @@ export function App() {
       if (nextKey !== currentDateKey) {
         setCurrentDateKey(nextKey);
         const loc = SACRED_LOCATIONS[prefs.locIndex] || SACRED_LOCATIONS[0];
-        const dp = computeDayPanchang(new Date(), loc.lat, loc.lon, loc.tz, loc.name);
+        const now = new Date();
+        const dp = computeDayPanchang(now.getFullYear(), now.getMonth() + 1, now.getDate(), loc.lat, loc.lon);
         setPanchang({
           tithi: dp.tithi,
           paksha: dp.paksha,
-          gaurabdaYear: `Gaurabda ${new Date().getFullYear() - 1486}`,
-          vaishnavaMonth: dp.vaishnavaMonth,
+          gaurabdaYear: `Gaurabda ${now.getFullYear() - 1486}`,
+          vaishnavaMonth: panchang?.vaishnavaMonth || 'Narayana (Pausa)',
           isEkadashi: dp.tithi === 'Ekadasi' || dp.tithi === 'Ekādaśī',
           paranaWindow: (dp.tithi === 'Ekadasi' || dp.tithi === 'Ekādaśī') ? `${dp.sunrise} – 10:15 am` : null
         });
