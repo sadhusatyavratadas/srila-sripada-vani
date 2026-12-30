@@ -1,4 +1,4 @@
-export interface VaishnavaSong {
+﻿export interface VaishnavaSong {
   id: string;
   title: string;
   author: string;
@@ -12,7 +12,7 @@ export interface VaishnavaSong {
 export const VAISHNAVA_SONGS: VaishnavaSong[] = [
   {
     id: 'sripada-maharaja-pranama',
-    title: 'Bhaktisvarūpa Dāmodara Swami-praṇati',
+    title: 'Bhaktisvarupa Damodara Swami-pranati',
     author: 'Traditional',
     category: 'Praṇāma',
     verses: [
@@ -36,7 +36,7 @@ export const VAISHNAVA_SONGS: VaishnavaSong[] = [
   },
   {
     id: 'prabhupada-pranati',
-    title: 'Bhaktivedānta Swami-praṇati (Śrīla Prabhupāda)',
+    title: 'Bhaktivedanta Swami-pranati (Srila Prabhupada)',
     author: 'Traditional',
     category: 'Praṇāma',
     verses: [
@@ -48,7 +48,7 @@ export const VAISHNAVA_SONGS: VaishnavaSong[] = [
   },
   {
     id: 'bhaktisiddhanta-pranati',
-    title: 'Śrīla Bhaktisiddhānta Sarasvatī-praṇati',
+    title: 'Srila Bhaktisiddhanta Sarasvati-pranati',
     author: 'Traditional',
     category: 'Praṇāma',
     verses: [
@@ -60,7 +60,7 @@ export const VAISHNAVA_SONGS: VaishnavaSong[] = [
   },
   {
     id: 'gaurakisora-pranati',
-    title: 'Śrīla Gaurakiśora-praṇati',
+    title: 'Srila Gaurakisora-pranati',
     author: 'Traditional',
     category: 'Praṇāma',
     verses: [
@@ -72,7 +72,7 @@ export const VAISHNAVA_SONGS: VaishnavaSong[] = [
   },
   {
     id: 'bhaktivinoda-pranati',
-    title: 'Śrīla Bhaktivinoda-praṇati',
+    title: 'Srila Bhaktivinoda-pranati',
     author: 'Traditional',
     category: 'Praṇāma',
     verses: [
@@ -84,7 +84,7 @@ export const VAISHNAVA_SONGS: VaishnavaSong[] = [
   },
   {
     id: 'jagannatha-pranati',
-    title: 'Śrīla Jagannātha-praṇati',
+    title: 'Srila Jagannatha-pranati',
     author: 'Traditional',
     category: 'Praṇāma',
     verses: [
@@ -96,7 +96,7 @@ export const VAISHNAVA_SONGS: VaishnavaSong[] = [
   },
   {
     id: 'sad-gosvamy-astakam',
-    title: 'Śrī Ṣaḍ-gosvāmy-aṣṭakam',
+    title: 'Sri Sad-gosvamy-astakam',
     author: 'Śrīla Śrīnivāsa Ācārya',
     category: 'Praṇāma',
     verses: [
@@ -108,7 +108,7 @@ export const VAISHNAVA_SONGS: VaishnavaSong[] = [
   },
   {
     id: 'guru-vandana',
-    title: 'Śrī Guru-vandanā',
+    title: 'Sri Guru-vandana',
     author: 'Śrīla Narottama dāsa Ṭhākura',
     category: 'Praṇāma',
     verses: [
@@ -124,7 +124,7 @@ export const VAISHNAVA_SONGS: VaishnavaSong[] = [
   },
   {
     id: 'mangala-arati',
-    title: 'Śrī Gurvaṣṭakam',
+    title: 'Sri Gurvastakam',
     author: 'Śrīla Viśvanātha Cakravartī Ṭhākura',
     category: 'Ārati',
     verses: [
@@ -164,7 +164,7 @@ export const VAISHNAVA_SONGS: VaishnavaSong[] = [
   },
   {
     id: 'jaya-radha-madhava',
-    title: 'Jaya Rādhā-Mādhava',
+    title: 'Jaya Radha-Madhava',
     author: 'Śrīla Bhaktivinoda Ṭhākura',
     category: 'Bhajana',
     verses: [
@@ -176,7 +176,7 @@ export const VAISHNAVA_SONGS: VaishnavaSong[] = [
   },
   {
     id: 'nrsimha-pranama',
-    title: 'Śrī Nṛsiṁha-praṇāma',
+    title: 'Sri Nrsimha-pranama',
     author: 'Traditional Vaiṣṇava Prayer',
     category: 'Praṇāma',
     verses: [
@@ -196,7 +196,7 @@ export const VAISHNAVA_SONGS: VaishnavaSong[] = [
   },
   {
     id: 'sikshashtakam-1',
-    title: 'Śrī Śikṣāṣṭakam',
+    title: 'Sri Siksastakam',
     author: 'Śrī Caitanya Mahāprabhu',
     category: 'Śikṣāṣṭakam',
     verses: [
@@ -236,7 +236,7 @@ export const VAISHNAVA_SONGS: VaishnavaSong[] = [
   },
   {
     id: 'tulasi-arati',
-    title: 'Śrī Tulasī-ārati',
+    title: 'Sri Tulasi-arati',
     author: 'Śrīla Bhaktivinoda Ṭhākura',
     category: 'Ārati',
     verses: [
@@ -264,7 +264,7 @@ export const VAISHNAVA_SONGS: VaishnavaSong[] = [
   },
   {
     id: 'damodarashtakam',
-    title: 'Śrī Dāmodarāṣṭakam',
+    title: 'Sri Damodarastakam',
     author: 'Satyavrata Muni (Padma Purāṇa)',
     category: 'Bhajana',
     verses: [
@@ -276,7 +276,7 @@ export const VAISHNAVA_SONGS: VaishnavaSong[] = [
   },
   {
     id: 'bhajahu-re-mana',
-    title: 'Bhajahu Re Mana Śrī Nanda-nandana',
+    title: 'Bhajahu Re Mana Sri Nanda-nandana',
     author: 'Śrīla Govinda dāsa Kavirāja',
     category: 'Bhajana',
     verses: [
@@ -288,7 +288,7 @@ export const VAISHNAVA_SONGS: VaishnavaSong[] = [
   },
   {
     id: 'vaishnava-vandana',
-    title: 'Śrī Vaiṣṇava-vandanā',
+    title: 'Sri Vaisnava-vandana',
     author: 'Śrīla Devakīnandana dāsa Ṭhākura',
     category: 'Praṇāma',
     verses: [
