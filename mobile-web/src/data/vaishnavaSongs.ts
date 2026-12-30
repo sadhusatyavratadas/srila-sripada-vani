@@ -2,7 +2,7 @@
   id: string;
   title: string;
   author: string;
-  category: 'Morning' | 'Ārati' | 'Praṇāma' | 'Bhajana' | 'Śikṣāṣṭakam';
+  category: 'Morning' | 'Arati' | 'Pranama' | 'Bhajana' | 'Siksastakam';
   verses: Array<{
     sanskrit: string;
     translation: string;
@@ -14,7 +14,7 @@ export const VAISHNAVA_SONGS: VaishnavaSong[] = [
     id: 'sripada-maharaja-pranama',
     title: 'Bhaktisvarupa Damodara Swami-pranati',
     author: 'Traditional',
-    category: 'Praṇāma',
+    category: 'Pranama',
     verses: [
       {
         sanskrit: 'nama oṁ viṣṇu-pādāya kṛṣṇa-preṣṭhāya bhū-tale\nśrīmate bhaktisvarūpa-dāmodara-svāmin iti nāmine',
@@ -38,7 +38,7 @@ export const VAISHNAVA_SONGS: VaishnavaSong[] = [
     id: 'prabhupada-pranati',
     title: 'Bhaktivedanta Swami-pranati (Srila Prabhupada)',
     author: 'Traditional',
-    category: 'Praṇāma',
+    category: 'Pranama',
     verses: [
       {
         sanskrit: 'nama oṁ viṣṇu-pādāya kṛṣṇa-preṣṭhāya bhū-tale\nśrīmate bhaktivedānta-svāmin iti nāmine\nnamas te sārasvate deve gaura-vāṇī-pracāriṇe\nnirviśeṣa-śūnyavādi-pāścātya-deśa-tāriṇe',
@@ -50,7 +50,7 @@ export const VAISHNAVA_SONGS: VaishnavaSong[] = [
     id: 'bhaktisiddhanta-pranati',
     title: 'Srila Bhaktisiddhanta Sarasvati-pranati',
     author: 'Traditional',
-    category: 'Praṇāma',
+    category: 'Pranama',
     verses: [
       {
         sanskrit: 'nama oṁ viṣṇu-pādāya kṛṣṇa-preṣṭhāya bhū-tale\nśrīmate bhaktisiddhānta-sarasvatīti nāmine\nśrī-vārṣabhānavī-devī-dayitāya kṛpābdhaye\nkṛṣṇa-sambandha-vijñāna-dāyine prabhave namaḥ',
@@ -62,7 +62,7 @@ export const VAISHNAVA_SONGS: VaishnavaSong[] = [
     id: 'gaurakisora-pranati',
     title: 'Srila Gaurakisora-pranati',
     author: 'Traditional',
-    category: 'Praṇāma',
+    category: 'Pranama',
     verses: [
       {
         sanskrit: 'namo gaurakiśorāya sākṣād-vairāgya-mūrtaye\nvipralambha-rasāmbhodhe pādāmbujāya te namaḥ',
@@ -74,7 +74,7 @@ export const VAISHNAVA_SONGS: VaishnavaSong[] = [
     id: 'bhaktivinoda-pranati',
     title: 'Srila Bhaktivinoda-pranati',
     author: 'Traditional',
-    category: 'Praṇāma',
+    category: 'Pranama',
     verses: [
       {
         sanskrit: 'namo bhaktivinodāya sac-cid-ānanda-nāmine\ngaura-śakti-svarūpāya rūpānuga-varāya te',
@@ -86,7 +86,7 @@ export const VAISHNAVA_SONGS: VaishnavaSong[] = [
     id: 'jagannatha-pranati',
     title: 'Srila Jagannatha-pranati',
     author: 'Traditional',
-    category: 'Praṇāma',
+    category: 'Pranama',
     verses: [
       {
         sanskrit: 'gaurāvirbhāva-bhūmes tvaṁ nirdeṣṭā saj-jana-priyaḥ\nvaiṣṇava-sārvabhaumaḥ śrī-jagannāthāya te namaḥ',
@@ -97,8 +97,8 @@ export const VAISHNAVA_SONGS: VaishnavaSong[] = [
   {
     id: 'sad-gosvamy-astakam',
     title: 'Sri Sad-gosvamy-astakam',
-    author: 'Śrīla Śrīnivāsa Ācārya',
-    category: 'Praṇāma',
+    author: 'Srila Srinivasa Acarya',
+    category: 'Pranama',
     verses: [
       {
         sanskrit: 'kṛṣṇotkīrtana-gāna-nartana-parau premāmṛtāmbho-nidhī\ndhīrādhīra-jana-priyau priya-karau nirmatsarau pūjitau\nśrī-caitanya-kṛpā-bharau bhuvi bhuvo bhārāvahantārakau\nvande rūpa-sanātanau raghu-yugau śrī-jīva-gopālakau',
@@ -109,8 +109,8 @@ export const VAISHNAVA_SONGS: VaishnavaSong[] = [
   {
     id: 'guru-vandana',
     title: 'Sri Guru-vandana',
-    author: 'Śrīla Narottama dāsa Ṭhākura',
-    category: 'Praṇāma',
+    author: 'Srila Narottama dasa Thakura',
+    category: 'Pranama',
     verses: [
       {
         sanskrit: 'śrī-guru-caraṇa-padma, kevala-bhakati-sadma,\nvando mui sāvadhyāna mate\njāhāra prasāde bhāi, e bhava toriyā yāi,\nkṛṣṇa-prāpti hoy jāhā haite',
@@ -125,8 +125,8 @@ export const VAISHNAVA_SONGS: VaishnavaSong[] = [
   {
     id: 'mangala-arati',
     title: 'Sri Gurvastakam',
-    author: 'Śrīla Viśvanātha Cakravartī Ṭhākura',
-    category: 'Ārati',
+    author: 'Srila Visvanatha Cakravarti Thakura',
+    category: 'Arati',
     verses: [
       {
         sanskrit: 'saṁsāra-dāvānala-līḍha-loka-\ntrāṇāya kāruṇya-ghanāghanatvam\nprāptasya kalyāṇa-guṇārṇavasya\nvande guroḥ śrī-caraṇāravindam',
@@ -165,7 +165,7 @@ export const VAISHNAVA_SONGS: VaishnavaSong[] = [
   {
     id: 'jaya-radha-madhava',
     title: 'Jaya Radha-Madhava',
-    author: 'Śrīla Bhaktivinoda Ṭhākura',
+    author: 'Srila Bhaktivinoda Thakura',
     category: 'Bhajana',
     verses: [
       {
@@ -177,8 +177,8 @@ export const VAISHNAVA_SONGS: VaishnavaSong[] = [
   {
     id: 'nrsimha-pranama',
     title: 'Sri Nrsimha-pranama',
-    author: 'Traditional Vaiṣṇava Prayer',
-    category: 'Praṇāma',
+    author: 'Traditional Vaisnava Prayer',
+    category: 'Pranama',
     verses: [
       {
         sanskrit: 'namas te narasiṁhāya prahlādāhlāda-dāyine\nhiraṇyakaśipor vakṣaḥ-śilā-ṭaṅka-nakhālaye',
@@ -197,8 +197,8 @@ export const VAISHNAVA_SONGS: VaishnavaSong[] = [
   {
     id: 'sikshashtakam-1',
     title: 'Sri Siksastakam',
-    author: 'Śrī Caitanya Mahāprabhu',
-    category: 'Śikṣāṣṭakam',
+    author: 'Sri Caitanya Mahaprabhu',
+    category: 'Siksastakam',
     verses: [
       {
         sanskrit: 'ceto-darpaṇa-mārjanaṁ bhava-mahā-dāvāgni-nirvāpaṇaṁ\nśreyaḥ-kairava-candrikā-vitaraṇaṁ vidyā-vadhū-jīvanam\nānandāmbudhi-vardhanaṁ prati-padaṁ pūrṇāmṛtāsvādanaṁ\nsarvātma-snapanaṁ paraṁ vijayate śrī-kṛṣṇa-saṅkīrtanam',
@@ -237,8 +237,8 @@ export const VAISHNAVA_SONGS: VaishnavaSong[] = [
   {
     id: 'tulasi-arati',
     title: 'Sri Tulasi-arati',
-    author: 'Śrīla Bhaktivinoda Ṭhākura',
-    category: 'Ārati',
+    author: 'Srila Bhaktivinoda Thakura',
+    category: 'Arati',
     verses: [
       {
         sanskrit: 'namo namaḥ tulasī kṛṣṇa-preyasī namo namaḥ\nrādhā-kṛṣṇa-sevā pābo ei abhilāṣī',
@@ -265,7 +265,7 @@ export const VAISHNAVA_SONGS: VaishnavaSong[] = [
   {
     id: 'damodarashtakam',
     title: 'Sri Damodarastakam',
-    author: 'Satyavrata Muni (Padma Purāṇa)',
+    author: 'Satyavrata Muni (Padma Purana)',
     category: 'Bhajana',
     verses: [
       {
@@ -277,7 +277,7 @@ export const VAISHNAVA_SONGS: VaishnavaSong[] = [
   {
     id: 'bhajahu-re-mana',
     title: 'Bhajahu Re Mana Sri Nanda-nandana',
-    author: 'Śrīla Govinda dāsa Kavirāja',
+    author: 'Srila Govinda dasa Kaviraja',
     category: 'Bhajana',
     verses: [
       {
@@ -289,8 +289,8 @@ export const VAISHNAVA_SONGS: VaishnavaSong[] = [
   {
     id: 'vaishnava-vandana',
     title: 'Sri Vaisnava-vandana',
-    author: 'Śrīla Devakīnandana dāsa Ṭhākura',
-    category: 'Praṇāma',
+    author: 'Srila Devakinandana dasa Thakura',
+    category: 'Pranama',
     verses: [
       {
         sanskrit: 'vṛndāvana-vāsī jata vaiṣṇavera gaṇa\nprathame vandanā kori sabāra caraṇa\nnīlācala-vāsī jata mahāprabhura gaṇa\nbhūmite poḍiyā vandoṁ sabāra caraṇa',

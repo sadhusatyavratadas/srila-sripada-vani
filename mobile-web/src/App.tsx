@@ -999,7 +999,7 @@ const loadTodayAndArchive = async (qStr = '') => {
                   style={{ width: '100%', boxSizing: 'border-box', padding: '10px 12px', borderRadius: '12px', border: '1px solid #CFC7B6', background: '#FFFFFF', fontSize: '13px', marginBottom: '8px' }}
                 />
                 <div style={{ display: 'flex', gap: '6px', overflowX: 'auto', marginBottom: '12px', paddingBottom: '4px' }}>
-                  {['All', 'Ārati', 'Praṇāma', 'Bhajana', 'Śikṣāṣṭakam'].map((cat) => (
+                  {['All', 'Arati', 'Pranama', 'Bhajana', 'Siksastakam'].map((cat) => (
                     <button
                       key={cat}
                       type="button"
