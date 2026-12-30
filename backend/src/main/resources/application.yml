@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: amrtavani-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/amrtavani}
+    username: ${DB_USER:amrtavani_user}
+    password: ${DB_PASSWORD:amrtavani_dev_pass}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+amrtavani:
+  security:
+    jwt-secret: ${JWT_SECRET:change-this-to-a-64-char-random-secret-key-for-production-use-only}
+    jwt-expiration-ms: 86400000
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://localhost:3000}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

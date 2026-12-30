@@ -1,0 +1,9 @@
+node_modules/
+dist/
+target/
+build/
+.gradle/
+*.jks
+*.apk
+*.aab
+.vercel/

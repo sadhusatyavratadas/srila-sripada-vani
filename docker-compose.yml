@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: amrtavani-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: amrtavani
+      POSTGRES_USER: amrtavani_user
+      POSTGRES_PASSWORD: amrtavani_dev_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - amrtavani_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U amrtavani_user -d amrtavani"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  minio:
+    image: minio/minio:latest
+    container_name: amrtavani-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: amrtavani_admin
+      MINIO_ROOT_PASSWORD: amrtavani_media_pass
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - amrtavani_miniodata:/data
+
+volumes:
+  amrtavani_pgdata:
+  amrtavani_miniodata:
