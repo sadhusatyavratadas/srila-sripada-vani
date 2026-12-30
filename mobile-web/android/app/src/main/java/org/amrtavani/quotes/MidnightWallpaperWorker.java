@@ -32,13 +32,13 @@ public class MidnightWallpaperWorker extends Worker {
     public Result doWork() {
         try {
             SharedPreferences prefs = getApplicationContext().getSharedPreferences("amrtavani_prefs", Context.MODE_PRIVATE);
-            String baseUrl = prefs.getString("api_base_url", "http://10.0.2.2:8080");
+            String baseUrl = prefs.getString("api_base_url", "https://srila-sripada-vani-api.onrender.com");
             String target = prefs.getString("wallpaper_target", "both");
 
             URL url = new URL(baseUrl + "/api/v1/public/curated-today");
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-            conn.setConnectTimeout(10000);
-            conn.setReadTimeout(10000);
+            conn.setConnectTimeout(45000);
+            conn.setReadTimeout(45000);
 
             BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
             StringBuilder sb = new StringBuilder();

@@ -49,7 +49,7 @@ function syncDailyQuoteEmails() {
 }
 
 function loginAdmin_() {
-  const res = UrlFetchApp.fetch(BACKEND_URL + '/api/v1/auth/login', {
+  const res = UrlFetchApp.fetch(BACKEND_URL + '/api/v1/admin/auth/login', {
     method: 'post',
     contentType: 'application/json',
     payload: JSON.stringify({ email: ADMIN_EMAIL, password: ADMIN_PASSWORD }),

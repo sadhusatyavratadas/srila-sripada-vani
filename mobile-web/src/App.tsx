@@ -22,6 +22,8 @@ const AmrtavaniWallpaper = registerPlugin<{
   cancelGayatriReminders: () => Promise<{ cancelled: boolean }>;
   scheduleSadhanaReminders: () => Promise<{ scheduled: boolean }>;
   cancelSadhanaReminders: () => Promise<{ cancelled: boolean }>;
+  scheduleGovindamAlarm: () => Promise<{ scheduled: boolean }>;
+  cancelGovindamAlarm: () => Promise<{ cancelled: boolean }>;
 }>('AmrtavaniWallpaper');
 
 interface Quotation {
@@ -197,26 +199,27 @@ export function App() {
     if (!prefs.customLocation) detectCurrentCity();
   }, []);
   const [sadhanaReminders, setSadhanaReminders] = useState<boolean>(() => localStorage.getItem('sripadavani_sadhana_reminders') === 'true');
+  const [govindamAlarm, setGovindamAlarm] = useState<boolean>(() => localStorage.getItem('sripadavani_govindam_418') !== 'false');
   const [calendarYear, setCalendarYear] = useState<number>(() => new Date().getFullYear());
   const [calendarMonthIdx, setCalendarMonthIdx] = useState<number>(() => new Date().getMonth());
   const [selectedCalendarDay, setSelectedCalendarDay] = useState<number | null>(null);
   const [todayQuote, setTodayQuote] = useState<Quotation | null>({
-    id: 'quote-today-2026-12-29',
-    exactQuote: 'In monastic life or in strict religious life the primary purpose is to focus the mind on the service of the Lord.',
+    id: 'quote-today-2026-12-30',
+    exactQuote: 'When you come to the human platform you have a choice, by practice of spiritual culture you can go beyond this human platform or by not practicing spiritual culture you may go to the undesirable lower forms of life.',
     originalLanguage: 'en',
-    sourceTitle: 'Lecture - Toulon, France',
+    sourceTitle: 'Lecture - Cherbourg, France',
     sourceInstitution: 'Bhaktivedanta Institute',
-    recordedDate: 'July 7th, 1988',
-    locationRecorded: 'Toulon, France',
+    recordedDate: 'June 13th, 1992',
+    locationRecorded: 'Cherbourg, France',
     attributionText: 'Srila Bhaktisvarupa Damodara Swami',
   });
   const dailyPhotoIdx = ((new Date().getDate() + new Date().getMonth() * 31) % 15) + 1;
   const dailyPhotoPath = `/images/maharaj-${String(dailyPhotoIdx).padStart(2, '0')}.jpg`;
   const [todayPhoto, setTodayPhoto] = useState<PhotoAsset | null>({
-    id: 'photo-today-2026-12-29',
+    id: 'photo-today-2026-12-30',
     imageUrl: '/images/maharaj-quote-of-the-day.jpg',
     caption: 'His Divine Grace Bhaktisvarupa Damodara Swami Maharaj',
-    locationTaken: 'Manipur, India',
+    locationTaken: 'France',
     attributionText: '',
   });
   const [observanceNote, setObservanceNote] = useState<string | null>(null);
@@ -537,33 +540,69 @@ export function App() {
     return () => { cancelled = true; };
   }, [todayQuote?.id, todayPhoto?.imageUrl]);
 
-  const loadTodayAndArchive = async (qStr = '') => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [tab, selectedSongId]);
+
+  useEffect(() => {
+    if (selectedSongId || tab !== 'today') {
+      window.history.pushState({ tab, song: selectedSongId || null }, '');
+    }
+  }, [tab, selectedSongId]);
+
+  useEffect(() => {
+    const handleBack = () => {
+      if (selectedSongId) {
+        setSelectedSongId(null);
+        return true;
+      }
+      if (tab !== 'today') {
+        setTab('today');
+        return true;
+      }
+      return false;
+    };
+    (window as unknown as { __amrtavaniHandleBack?: () => boolean }).__amrtavaniHandleBack = handleBack;
+    window.addEventListener('popstate', handleBack);
+    return () => {
+      window.removeEventListener('popstate', handleBack);
+      delete (window as unknown as { __amrtavaniHandleBack?: () => boolean }).__amrtavaniHandleBack;
+    };
+  }, [selectedSongId, tab]);
+
+const API_BASE = 'https://srila-sripada-vani-api.onrender.com';
+
+const loadTodayAndArchive = async (qStr = '') => {
     setLoading(true);
     try {
       const url = qStr.trim()
-        ? `/api/v1/public/quotations?q=${encodeURIComponent(qStr.trim())}&size=30`
-        : `/api/v1/public/quotations?size=30`;
+        ? `${API_BASE}/api/v1/public/quotations?q=${encodeURIComponent(qStr.trim())}&size=30`
+        : `${API_BASE}/api/v1/public/quotations?size=30`;
       const res = await fetch(url);
       if (res.ok) {
         const data = await res.json();
         const items: Quotation[] = data.content || [];
-        setArchiveQuotes(items);
+        if (items.length > 0) setArchiveQuotes(items);
         if (!qStr.trim()) {
           const loc = SACRED_LOCATIONS[prefs.locIndex] || SACRED_LOCATIONS[0];
           const todayRes = await fetch(
-            `/api/v1/public/curated-today?lat=${loc.lat}&lon=${loc.lon}&tz=${encodeURIComponent(loc.tz)}`
+            `${API_BASE}/api/v1/public/curated-today?lat=${loc.lat}&lon=${loc.lon}&tz=${encodeURIComponent(loc.tz)}`
           );
           if (todayRes.ok) {
             const todayData = await todayRes.json();
-            setTodayQuote(todayData.quotation || items[0] || null);
-            setTodayPhoto(todayData.photo || null);
+            if (todayData.quotation || items[0]) {
+              setTodayQuote(todayData.quotation || items[0]);
+            }
+            if (todayData.photo) {
+              setTodayPhoto(todayData.photo);
+            }
             setObservanceNote(todayData.observanceNote || null);
             setPanchang(todayData.panchang || null);
             if (todayData.gayatriTimings) {
               setTimings(todayData.gayatriTimings);
             }
-          } else {
-            setTodayQuote(items[0] || null);
+          } else if (items[0]) {
+            setTodayQuote(items[0]);
           }
         }
       }
@@ -579,7 +618,7 @@ export function App() {
   const loadGayatri = async (idx: number) => {
     const loc = SACRED_LOCATIONS[idx];
     try {
-      const res = await fetch(`/api/v1/public/gayatri?lat=${loc.lat}&lon=${loc.lon}&tz=${encodeURIComponent(loc.tz)}`);
+      const res = await fetch(`${API_BASE}/api/v1/public/gayatri?lat=${loc.lat}&lon=${loc.lon}&tz=${encodeURIComponent(loc.tz)}`);
       if (res.ok) {
         setTimings(await res.json());
       }
@@ -651,8 +690,8 @@ export function App() {
 
           {/* TAB 1: TODAY */}
           {tab === 'today' && (
-            loading ? (
-              <div style={{ textAlign: 'center', padding: '40px', color: activePalette.accent }}>Loading Amṛta Vāṇī...</div>
+            loading && !todayQuote ? (
+              <div style={{ textAlign: 'center', padding: '40px', color: activePalette.accent }}>Loading Śrīpāda Vāṇī...</div>
             ) : !todayQuote ? (
               <div style={cardStyle}>
                 <h3 style={{ fontFamily: "'Noto Serif', serif", color: activePalette.accent, marginTop: 0 }}>No Published Quotation Yet</h3>
@@ -1381,6 +1420,41 @@ export function App() {
                         {sadhanaReminders ? 'ON' : 'OFF'}
                       </button>
                     </div>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 16px', borderBottom: '1px solid #EFEAE0' }}>
+                      <div>
+                        <div style={{ fontSize: '14px', fontWeight: 600, color: '#2C241E' }}>4:18 AM Morning Mantra</div>
+                        <div style={{ fontSize: '12px', color: '#7D6E5D', marginTop: '2px' }}>Daily Govindam Ādi Puruṣam wake-up alarm</div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          const next = !govindamAlarm;
+                          setGovindamAlarm(next);
+                          localStorage.setItem('sripadavani_govindam_418', String(next));
+                          try {
+                            if (next) {
+                              await AmrtavaniWallpaper.scheduleGovindamAlarm();
+                            } else {
+                              await AmrtavaniWallpaper.cancelGovindamAlarm();
+                            }
+                          } catch {
+                            // Ignore in browser
+                          }
+                        }}
+                        style={{
+                          padding: '6px 14px',
+                          borderRadius: '999px',
+                          border: `1.5px solid ${activePalette.accent}`,
+                          background: govindamAlarm ? activePalette.accent : '#FFFFFF',
+                          color: govindamAlarm ? '#FFFFFF' : activePalette.accent,
+                          fontSize: '11px',
+                          fontWeight: 700,
+                          cursor: 'pointer'
+                        }}
+                      >
+                        {govindamAlarm ? 'ON' : 'OFF'}
+                      </button>
+                    </div>
                     <div style={{ padding: '14px 16px' }}>
                       <div style={{ fontSize: '14px', fontWeight: 600, color: '#2C241E', marginBottom: '4px' }}>Current City</div>
                       <div style={{ fontSize: '13px', color: '#5A635E', marginBottom: '10px' }}>
@@ -1531,7 +1605,11 @@ function NavBtn({ active, accent, onClick, icon, label }: { active: boolean; acc
         fontWeight: active ? 700 : 500,
         fontSize: '10px',
         cursor: 'pointer',
-        padding: '4px 0'
+        padding: '6px 0',
+        minHeight: '48px',
+        justifyContent: 'center',
+        touchAction: 'manipulation',
+        WebkitTapHighlightColor: 'transparent'
       }}
     >
       {icon}

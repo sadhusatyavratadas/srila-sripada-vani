@@ -96,6 +96,18 @@ public class GovindamAlarmReceiver extends BroadcastReceiver {
         }
     }
 
+    public static void cancel418(Context context) {
+        stopPlayer();
+        AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+        if (am == null) return;
+        Intent intent = new Intent(context, GovindamAlarmReceiver.class);
+        PendingIntent pi = PendingIntent.getBroadcast(
+            context, 4180, intent,
+            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+        );
+        am.cancel(pi);
+    }
+
     private static void stopPlayer() {
         if (mediaPlayer != null) {
             try {

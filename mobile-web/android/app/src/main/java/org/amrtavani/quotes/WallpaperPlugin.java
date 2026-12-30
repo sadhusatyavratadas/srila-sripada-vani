@@ -108,6 +108,18 @@ public class WallpaperPlugin extends Plugin {
     }
 
     @PluginMethod
+    public void scheduleGovindamAlarm(PluginCall call) {
+        GovindamAlarmReceiver.scheduleNext418(getContext());
+        call.resolve(new JSObject().put("scheduled", true));
+    }
+
+    @PluginMethod
+    public void cancelGovindamAlarm(PluginCall call) {
+        GovindamAlarmReceiver.cancel418(getContext());
+        call.resolve(new JSObject().put("cancelled", true));
+    }
+
+    @PluginMethod
     public void scheduleSadhanaReminders(PluginCall call) {
         scheduleDailyAlarm(2001, "04:25", "4:25 AM — Maṅgala Ārati", "Time for Maṅgala Ārati.");
         scheduleDailyAlarm(2002, "05:00", "5:00 AM — Japa Meditation", "Time for Japa Meditation.");
