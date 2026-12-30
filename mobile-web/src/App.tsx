@@ -691,7 +691,7 @@ const loadTodayAndArchive = async (qStr = '') => {
           {/* TAB 1: TODAY */}
           {tab === 'today' && (
             loading && !todayQuote ? (
-              <div style={{ textAlign: 'center', padding: '40px', color: activePalette.accent }}>Loading Śrīpāda Vāṇī...</div>
+              <div style={{ textAlign: 'center', padding: '40px', color: activePalette.accent }}>Loading Sripada Vani...</div>
             ) : !todayQuote ? (
               <div style={cardStyle}>
                 <h3 style={{ fontFamily: "'Noto Serif', serif", color: activePalette.accent, marginTop: 0 }}>No Published Quotation Yet</h3>
@@ -787,7 +787,7 @@ const loadTodayAndArchive = async (qStr = '') => {
                 {prefs.showGayatriOnToday && timings && (
                   <div style={{ ...cardStyle, marginTop: '12px', padding: '12px 14px' }}>
                     <div style={{ fontSize: '11px', fontWeight: 700, color: activePalette.accent, marginBottom: '6px' }}>
-                      GĀYATRĪ TIMES - {SACRED_LOCATIONS[prefs.locIndex].name.toUpperCase()}
+                      GAYATRI TIMES - {SACRED_LOCATIONS[prefs.locIndex].name.toUpperCase()}
                     </div>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px', fontSize: '11px', textAlign: 'center' }}>
                       <div style={{ background: activePalette.bg, padding: '6px', borderRadius: '8px' }}>
@@ -1064,7 +1064,7 @@ const loadTodayAndArchive = async (qStr = '') => {
               {timings && (
                 <div style={cardStyle}>
                   <div style={{ fontFamily: "'Noto Serif', serif", fontSize: '15px', fontWeight: 600, color: activePalette.accent, marginBottom: '8px' }}>
-                    Gāyatrī Windows ({SACRED_LOCATIONS[prefs.locIndex].name})
+                    Gayatri Windows ({SACRED_LOCATIONS[prefs.locIndex].name})
                   </div>
                   <TimingRow label="Brāhma Muhūrta" value={toAmPm(timings.brahmaMuhurtaStart)} accent={activePalette.accent} />
                   <TimingRow label="Prātaḥ Sandhyā" value={formatWindowAmPm(timings.pratahSandhyaWindow)} accent={activePalette.accent} />
@@ -1322,12 +1322,12 @@ const loadTodayAndArchive = async (qStr = '') => {
 
                 <div>
                   <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '1px', color: '#7D6E5D', marginBottom: '6px', paddingLeft: '4px' }}>
-                    LOCATION &amp; GĀYATRĪ
+                    LOCATION &amp; GAYATRI
                   </div>
                   <div style={{ ...cardStyle, padding: 0, overflow: 'hidden' }}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 16px', borderBottom: '1px solid #EFEAE0' }}>
                       <div>
-                        <div style={{ fontSize: '14px', fontWeight: 600, color: '#2C241E' }}>Show Gāyatrī times</div>
+                        <div style={{ fontSize: '14px', fontWeight: 600, color: '#2C241E' }}>Show Gayatri times</div>
                         <div style={{ fontSize: '12px', color: '#7D6E5D', marginTop: '2px' }}>Prātaḥ, Madhyāhna &amp; Sāyaṁ windows on Today</div>
                       </div>
                       <button
@@ -1349,7 +1349,7 @@ const loadTodayAndArchive = async (qStr = '') => {
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 16px', borderBottom: '1px solid #EFEAE0' }}>
                       <div>
-                        <div style={{ fontSize: '14px', fontWeight: 600, color: '#2C241E' }}>Gāyatrī Reminders</div>
+                        <div style={{ fontSize: '14px', fontWeight: 600, color: '#2C241E' }}>Gayatri Reminders</div>
                         <div style={{ fontSize: '12px', color: '#7D6E5D', marginTop: '2px' }}>Daily notifications for Prātaḥ, Madhyāhna &amp; Sāyaṁ</div>
                       </div>
                       <button
@@ -1387,8 +1387,8 @@ const loadTodayAndArchive = async (qStr = '') => {
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 16px', borderBottom: '1px solid #EFEAE0' }}>
                       <div>
-                        <div style={{ fontSize: '14px', fontWeight: 600, color: '#2C241E' }}>Daily Sādhana Reminders</div>
-                        <div style={{ fontSize: '12px', color: '#7D6E5D', marginTop: '2px' }}>4:25 AM Maṅgala Ārati, 5:00 AM Japa, 6:30 AM SB, 6:30 PM BG</div>
+                        <div style={{ fontSize: '14px', fontWeight: 600, color: '#2C241E' }}>Daily Sadhana Reminders</div>
+                        <div style={{ fontSize: '12px', color: '#7D6E5D', marginTop: '2px' }}>4:25 AM Mangala Arati, 5:00 AM Japa, 6:30 AM SB, 6:30 PM BG</div>
                       </div>
                       <button
                         type="button"
@@ -1423,7 +1423,7 @@ const loadTodayAndArchive = async (qStr = '') => {
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 16px', borderBottom: '1px solid #EFEAE0' }}>
                       <div>
                         <div style={{ fontSize: '14px', fontWeight: 600, color: '#2C241E' }}>4:18 AM Morning Mantra</div>
-                        <div style={{ fontSize: '12px', color: '#7D6E5D', marginTop: '2px' }}>Daily Govindam Ādi Puruṣam wake-up alarm</div>
+                        <div style={{ fontSize: '12px', color: '#7D6E5D', marginTop: '2px' }}>Daily Govindam Adi Purusam wake-up alarm</div>
                       </div>
                       <button
                         type="button"
