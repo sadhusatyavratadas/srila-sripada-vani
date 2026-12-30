@@ -241,11 +241,9 @@ export function App() {
         { title: 'Srila Bhaktisiddhanta Sarasvati Thakura — Disappearance', date: '2027-01-07', eventType: 'Disappearance', paranaWindow: null },
         { title: 'Putrada Ekadasi', date: '2027-01-18', eventType: 'Ekadasi', paranaWindow: '06:44 am – 10:21 am' },
         { title: 'Sri Advaita Acarya — Appearance', date: '2027-01-25', eventType: 'Appearance', paranaWindow: null },
+        { title: 'Nityananda Trayodasi (Lord Nityananda Appearance)', date: '2027-02-01', eventType: 'Appearance', paranaWindow: null },
       ]
     };
-  });
-      { title: 'Nityānanda Trayodaśī (Lord Nityānanda Appearance)', date: '2027-02-01', eventType: 'Appearance', paranaWindow: null },
-    ],
   });
   const [archiveQuotes, setArchiveQuotes] = useState<Quotation[]>([
     {
