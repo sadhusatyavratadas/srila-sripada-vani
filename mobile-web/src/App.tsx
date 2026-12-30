@@ -148,7 +148,7 @@ export function App() {
   const [selectedSongId, setSelectedSongId] = useState<string | null>(null);
   const [festivalMonth, setFestivalMonth] = useState<string>('All');
   const [ekadashiOnly, setEkadashiOnly] = useState(false);
-  const [gayatriReminders, setGayatriReminders] = useState<boolean>(() => localStorage.getItem('sripadavani_gayatri_reminders') === 'true');
+  const [gayatriReminders, setGayatriReminders] = useState<boolean>(() => localStorage.getItem('sripadavani_gayatri_reminders') !== 'false');
   const detectCurrentCity = async () => {
     const fallbackByIp = async () => {
       try {
@@ -198,7 +198,7 @@ export function App() {
   useEffect(() => {
     if (!prefs.customLocation) detectCurrentCity();
   }, []);
-  const [sadhanaReminders, setSadhanaReminders] = useState<boolean>(() => localStorage.getItem('sripadavani_sadhana_reminders') === 'true');
+  const [sadhanaReminders, setSadhanaReminders] = useState<boolean>(() => localStorage.getItem('sripadavani_sadhana_reminders') !== 'false');
   const [govindamAlarm, setGovindamAlarm] = useState<boolean>(() => localStorage.getItem('sripadavani_govindam_418') !== 'false');
   const [calendarYear, setCalendarYear] = useState<number>(() => new Date().getFullYear());
   const [calendarMonthIdx, setCalendarMonthIdx] = useState<number>(() => new Date().getMonth());
