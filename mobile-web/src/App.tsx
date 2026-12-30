@@ -574,7 +574,36 @@ export function App() {
     };
   }, [selectedSongId, tab]);
 
-const API_BASE = 'https://srila-sripada-vani-api.onrender.com';
+  const [currentDateKey, setCurrentDateKey] = useState<string>(() => new Date().toDateString());
+
+  useEffect(() => {
+    const checkDateChange = () => {
+      const nextKey = new Date().toDateString();
+      if (nextKey !== currentDateKey) {
+        setCurrentDateKey(nextKey);
+        const loc = SACRED_LOCATIONS[prefs.locIndex] || SACRED_LOCATIONS[0];
+        const dp = computeDailyPanchang(new Date(), loc.lat, loc.lon, loc.tz);
+        setPanchang({
+          tithi: `${dp.tithi} - ${dp.paksha}`,
+          gaurabdaYear: `Gaurabda ${new Date().getFullYear() - 1486}`,
+          vaishnavaMonth: dp.masa,
+          paranaWindow: dp.tithi === 'Ekadasi' ? `${dp.sunrise} – 10:15 am` : null,
+          upcomingFestivals: []
+        });
+        loadTodayAndArchive(searchQuery);
+        loadGayatri(prefs.locIndex);
+      }
+    };
+    const timer = setInterval(checkDateChange, 60000);
+    const onVis = () => { if (document.visibilityState === 'visible') checkDateChange(); };
+    document.addEventListener('visibilitychange', onVis);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', onVis);
+    };
+  }, [currentDateKey, prefs.locIndex, searchQuery]);
+
+  const API_BASE = 'https://srila-sripada-vani-api.onrender.com';
 
 const loadTodayAndArchive = async (qStr = '') => {
     setLoading(true);
