@@ -142,7 +142,10 @@ function isWindowPassed(win: string): boolean {
 }
 
 export function App() {
-  const [tab, setTab] = useState<'today' | 'wallpaper' | 'archive' | 'bhajans' | 'panchang' | 'settings'>('today');
+  const [tab, setTab] = useState<'today' | 'wallpaper' | 'archive' | 'bhajans' | 'panchang' | 'settings'>(() => {
+    const saved = sessionStorage.getItem('sripadavani_active_tab');
+    return (saved === 'today' || saved === 'wallpaper' || saved === 'archive' || saved === 'bhajans' || saved === 'panchang' || saved === 'settings') ? saved : 'today';
+  });
   const [songSearch, setSongSearch] = useState('');
   const [songCategory, setSongCategory] = useState<string>('All');
   const [selectedSongId, setSelectedSongId] = useState<string | null>(null);
@@ -541,6 +544,7 @@ export function App() {
   }, [todayQuote?.id, todayPhoto?.imageUrl]);
 
   useEffect(() => {
+    sessionStorage.setItem('sripadavani_active_tab', tab);
     window.scrollTo(0, 0);
   }, [tab, selectedSongId]);
 
