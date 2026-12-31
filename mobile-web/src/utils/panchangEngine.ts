@@ -59,7 +59,7 @@ export function computeDayPanchang(year: number, monthIdx: number, day: number, 
   const nakIdx = Math.floor(moonSidereal / (360 / 27)) % 27;
 
   const diff = normDeg(moonLon - sunLon);
-  const tithiIdx = (Math.floor(diff / 12) + 29) % 30;
+  const tithiIdx = Math.floor(diff / 12) % 30;
   const paksha = tithiIdx < 15 ? 'Gaura Pakṣa' : 'Kṛṣṇa Pakṣa';
 
   // Solar sunrise / sunset for IST (+5.5h = 330 min)
