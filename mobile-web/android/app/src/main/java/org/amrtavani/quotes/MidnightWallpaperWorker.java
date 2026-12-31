@@ -32,13 +32,16 @@ public class MidnightWallpaperWorker extends Worker {
     public Result doWork() {
         try {
             SharedPreferences prefs = getApplicationContext().getSharedPreferences("amrtavani_prefs", Context.MODE_PRIVATE);
-            String baseUrl = prefs.getString("api_base_url", "https://srila-sripada-vani-api.onrender.com");
             String target = prefs.getString("wallpaper_target", "both");
 
-            URL url = new URL(baseUrl + "/api/v1/public/curated-today");
+            String supabaseUrl = "https://bsgfernznujhahzuaxnh.supabase.co/rest/v1/daily_quotes?select=*&order=quote_date.desc&limit=1";
+            String supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJzZ2Zlcm56bnVqaGFoenVheG5oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg3MTg1MzksImV4cCI6MjExNDI5NDUzOX0.-9TbgwMgOwHHYapRcpSkybZttH2ukefaxS9zSInln8o";
+            URL url = new URL(supabaseUrl);
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-            conn.setConnectTimeout(45000);
-            conn.setReadTimeout(45000);
+            conn.setRequestProperty("apikey", supabaseKey);
+            conn.setRequestProperty("Authorization", "Bearer " + supabaseKey);
+            conn.setConnectTimeout(15000);
+            conn.setReadTimeout(15000);
 
             BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
             StringBuilder sb = new StringBuilder();
@@ -46,21 +49,18 @@ public class MidnightWallpaperWorker extends Worker {
             while ((line = reader.readLine()) != null) sb.append(line);
             reader.close();
 
-            JSONObject json = new JSONObject(sb.toString());
-            if (!json.isNull("quotation")) {
-                JSONObject q = json.getJSONObject("quotation");
-                String quoteText = "“" + q.getString("exactQuote") + "”";
-                String sourceTitle = q.optString("sourceTitle", "");
+            org.json.JSONArray arr = new org.json.JSONArray(sb.toString());
+            if (arr.length() > 0) {
+                JSONObject q = arr.getJSONObject(0);
+                String quoteText = "“" + q.getString("exact_quote") + "”";
+                String sourceTitle = q.optString("source_title", "");
 
                 Bitmap photoBmp = null;
-                if (!json.isNull("photo")) {
-                    String imgUrl = json.getJSONObject("photo").optString("imageUrl", "");
-                    if (!imgUrl.isEmpty()) {
-                        String fullImgUrl = imgUrl.startsWith("http") ? imgUrl : baseUrl + imgUrl;
-                        try (InputStream is = new URL(fullImgUrl).openStream()) {
-                            photoBmp = BitmapFactory.decodeStream(is);
-                        } catch (Exception ignored) {}
-                    }
+                String imgUrl = q.optString("photo_url", "");
+                if (!imgUrl.isEmpty() && !"null".equals(imgUrl)) {
+                    try (InputStream is = new URL(imgUrl).openStream()) {
+                        photoBmp = BitmapFactory.decodeStream(is);
+                    } catch (Exception ignored) {}
                 }
 
                 Bitmap wallpaper = renderWallpaper(quoteText, sourceTitle, photoBmp);
