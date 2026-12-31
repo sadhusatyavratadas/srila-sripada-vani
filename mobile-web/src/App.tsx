@@ -420,29 +420,37 @@ export function App() {
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     let textStartY = 1280;
-    if (todayPhoto?.imageUrl) {
+    const loadImg = (url: string) => new Promise<HTMLImageElement>((resolve, reject) => {
+      const i = new Image();
+      i.crossOrigin = 'anonymous';
+      i.onload = () => resolve(i);
+      i.onerror = () => reject();
+      i.src = url;
+    });
+    try {
+      let img: HTMLImageElement;
+      let useDefaultCrop = false;
       try {
-        const img = new Image();
-        img.crossOrigin = 'anonymous';
-        img.src = todayPhoto.imageUrl;
-        await new Promise<void>((resolve, reject) => {
-          img.onload = () => resolve();
-          img.onerror = () => reject();
-        });
-        const photoH = 1220;
-        if (todayPhoto.id === 'default-maharaj' || todayPhoto.imageUrl.includes('maharaj-quote-of-the-day')) {
-          const sx = Math.round(img.naturalWidth * 0.20);
-          const sy = Math.round(img.naturalHeight * 0.13);
-          const sw = Math.round(img.naturalWidth * 0.60);
-          const sh = Math.round(img.naturalHeight * 0.54);
-          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, 1080, photoH);
-        } else {
-          const size = Math.min(img.naturalWidth, img.naturalHeight);
-          const sx = Math.round((img.naturalWidth - size) / 2);
-          const sy = Math.round(Math.max(0, (img.naturalHeight - size) * 0.2));
-          ctx.drawImage(img, sx, sy, size, size, 0, 0, 1080, photoH);
-        }
-        const grad = ctx.createLinearGradient(0, photoH - 360, 0, photoH);
+        img = await loadImg(todayPhoto?.imageUrl || '/images/maharaj-quote-of-the-day.jpg');
+        useDefaultCrop = !todayPhoto?.imageUrl || todayPhoto.id === 'default-maharaj' || todayPhoto.imageUrl.includes('maharaj-quote-of-the-day');
+      } catch {
+        img = await loadImg('/images/maharaj-quote-of-the-day.jpg');
+        useDefaultCrop = true;
+      }
+      const photoH = 1220;
+      if (useDefaultCrop) {
+        const sx = Math.round(img.naturalWidth * 0.20);
+        const sy = Math.round(img.naturalHeight * 0.13);
+        const sw = Math.round(img.naturalWidth * 0.60);
+        const sh = Math.round(img.naturalHeight * 0.54);
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, 1080, photoH);
+      } else {
+        const size = Math.min(img.naturalWidth, img.naturalHeight);
+        const sx = Math.round((img.naturalWidth - size) / 2);
+        const sy = Math.round(Math.max(0, (img.naturalHeight - size) * 0.2));
+        ctx.drawImage(img, sx, sy, size, size, 0, 0, 1080, photoH);
+      }
+      const grad = ctx.createLinearGradient(0, photoH - 360, 0, photoH);
         grad.addColorStop(0, 'rgba(44, 30, 22, 0)');
         grad.addColorStop(1, bgHex);
         ctx.fillStyle = grad;
