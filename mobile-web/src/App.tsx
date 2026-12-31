@@ -643,7 +643,6 @@ const loadTodayAndArchive = async (qStr = '') => {
               setTodayPhoto(todayData.photo);
             }
             setObservanceNote(todayData.observanceNote || null);
-            setPanchang(todayData.panchang || null);
             if (todayData.gayatriTimings) {
               setTimings(todayData.gayatriTimings);
             }
