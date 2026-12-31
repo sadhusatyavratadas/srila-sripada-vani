@@ -637,16 +637,10 @@ const loadTodayAndArchive = async (qStr = '') => {
             id: r.id,
             exactQuote: r.exact_quote,
             originalLanguage: 'en',
-            englishTranslation: null,
-            contextualNote: null,
-            pageReference: r.quote_date || null,
-            audioUrl: null,
-            clipStartSec: null,
-            clipEndSec: null,
+            pageReference: r.quote_date || undefined,
             sourceTitle: r.source_title || 'Daily Email Quote',
             sourceInstitution: 'T.D. Singh Foundation',
-            recordedDate: r.quote_date || null,
-            locationRecorded: null,
+            recordedDate: r.quote_date || undefined,
             attributionText: 'His Divine Grace Bhaktisvarupa Damodara Swami (Dr. T. D. Singh)',
           }));
           setArchiveQuotes(mapped);
