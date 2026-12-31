@@ -113,6 +113,9 @@ public class AdminCmsController {
             s.setTitle(req.sourceTitle() != null ? req.sourceTitle() : "Daily Email Quote");
             s.setSourceType("BOOK");
             s.setInstitution("T.D. Singh Foundation");
+            s.setLanguageCode("en");
+            s.setRightsStatus("APPROVED");
+            s.setAttributionText("His Divine Grace Bhaktisvarupa Damodara Swami (Dr. T. D. Singh)");
             return sourceRepository.save(s);
         });
         Quotation q = new Quotation();
