@@ -642,7 +642,8 @@ export function App() {
           gaurabdaYear: `Gaurabda ${now.getFullYear() - 1486}`,
           vaishnavaMonth: panchang?.vaishnavaMonth || 'Narayana (Pausa)',
           isEkadashi: dp.tithi === 'Ekadasi' || dp.tithi === 'Ekādaśī',
-          paranaWindow: (dp.tithi === 'Ekadasi' || dp.tithi === 'Ekādaśī') ? `${dp.sunrise} – 10:15 am` : null
+          paranaWindow: (dp.tithi === 'Ekadasi' || dp.tithi === 'Ekādaśī') ? `${dp.sunrise} – 10:15 am` : null,
+          upcomingEvents: panchang?.upcomingEvents || []
         });
         loadTodayAndArchive(searchQuery);
         loadGayatri(prefs.locIndex);
