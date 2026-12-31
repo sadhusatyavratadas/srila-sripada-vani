@@ -938,7 +938,6 @@ const loadTodayAndArchive = async (qStr = '') => {
                 boxShadow: '0 8px 24px rgba(0,0,0,0.12)',
                 marginBottom: '14px'
               }}>
-                <div style={{ fontSize: '28px', fontWeight: 700, color: activePalette.accent, marginBottom: '2px' }}>05:30</div>
                 <div style={{ fontSize: '11px', color: '#5A635E', marginBottom: '12px' }}>
                   {panchang ? `${panchang.tithi} - ${panchang.vaishnavaMonth}` : 'Midnight Auto-Sync'}
                 </div>
