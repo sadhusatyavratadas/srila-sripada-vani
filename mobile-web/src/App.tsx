@@ -620,6 +620,15 @@ export function App() {
 
   const API_BASE = 'https://srila-sripada-vani-api.onrender.com';
 
+  useEffect(() => {
+    try {
+      const cq = localStorage.getItem('sripadavani_cached_today_quote');
+      if (cq) setTodayQuote(JSON.parse(cq));
+      const cp = localStorage.getItem('sripadavani_cached_today_photo');
+      if (cp) setTodayPhoto(JSON.parse(cp));
+    } catch {}
+  }, []);
+
 const SUPABASE_URL = 'https://bsgfernznujhahzuaxnh.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJzZ2Zlcm56bnVqaGFoenVheG5oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg3MTg1MzksImV4cCI6MjExNDI5NDUzOX0.-9TbgwMgOwHHYapRcpSkybZttH2ukefaxS9zSInln8o';
 
@@ -645,13 +654,16 @@ const loadTodayAndArchive = async (qStr = '') => {
           setArchiveQuotes(mapped);
           if (!qStr.trim()) {
             setTodayQuote(mapped[0]);
+            try { localStorage.setItem('sripadavani_cached_today_quote', JSON.stringify(mapped[0])); } catch {}
             if (rows[0].photo_url) {
-              setTodayPhoto({
+              const photoObj: PhotoAsset = {
                 id: rows[0].id,
                 imageUrl: rows[0].photo_url,
                 caption: `Quote of the day — ${rows[0].quote_date || ''}`,
                 attributionText: 'His Divine Grace Bhaktisvarupa Damodara Swami (Dr. T. D. Singh)',
-              });
+              };
+              setTodayPhoto(photoObj);
+              try { localStorage.setItem('sripadavani_cached_today_photo', JSON.stringify(photoObj)); } catch {}
             }
             setLoading(false);
             return;
