@@ -647,6 +647,7 @@ const loadTodayAndArchive = async (qStr = '') => {
             sourceInstitution: 'T.D. Singh Foundation',
             recordedDate: r.quote_date || null,
             locationRecorded: null,
+            attributionText: 'His Divine Grace Bhaktisvarupa Damodara Swami (Dr. T. D. Singh)',
           }));
           setArchiveQuotes(mapped);
           if (!qStr.trim()) {
@@ -656,7 +657,6 @@ const loadTodayAndArchive = async (qStr = '') => {
                 id: rows[0].id,
                 imageUrl: rows[0].photo_url,
                 caption: `Quote of the day — ${rows[0].quote_date || ''}`,
-                locationTaken: null,
                 attributionText: 'His Divine Grace Bhaktisvarupa Damodara Swami (Dr. T. D. Singh)',
               });
             }
