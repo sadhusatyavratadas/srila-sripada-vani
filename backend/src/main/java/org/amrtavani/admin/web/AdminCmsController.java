@@ -111,7 +111,7 @@ public class AdminCmsController {
         ArchivalSource source = sourceRepository.findAll().stream().findFirst().orElseGet(() -> {
             ArchivalSource s = new ArchivalSource();
             s.setTitle(req.sourceTitle() != null ? req.sourceTitle() : "Daily Email Quote");
-            s.setSourceType(ArchivalSource.SourceType.BOOK);
+            s.setSourceType(SourceType.BOOK);
             s.setInstitution("T.D. Singh Foundation");
             return sourceRepository.save(s);
         });
@@ -120,7 +120,7 @@ public class AdminCmsController {
         q.setExactQuote(req.exactQuote());
         q.setOriginalLanguage("en");
         q.setPageReference(req.recordedDate());
-        q.setStatus(ContentStatus.PUBLISHED);
+        q.setStatus(EditorialStatus.PUBLISHED);
         q.setPublishedAt(java.time.Instant.now());
         q.setCreatedBy(parseAdminId(auth));
         return quotationRepository.save(q);
