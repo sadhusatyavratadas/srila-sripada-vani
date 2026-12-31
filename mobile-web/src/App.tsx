@@ -532,10 +532,25 @@ export function App() {
         setTimeout(() => setWallpaperStatus(null), 3500);
       }
     }
+    try {
+      const res = await fetch(dataUrl);
+      const blob = await res.blob();
+      const file = new File([blob], `sripada-vani-wallpaper-${new Date().toISOString().slice(0, 10)}.png`, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: 'Srila Sripada Vani Wallpaper' });
+        setWallpaperStatus('Wallpaper shared / saved!');
+        setTimeout(() => setWallpaperStatus(null), 3500);
+        return;
+      }
+    } catch {
+      // Fall back to anchor download
+    }
     const link = document.createElement('a');
     link.download = `sripada-vani-wallpaper-${new Date().toISOString().slice(0, 10)}.png`;
     link.href = dataUrl;
     link.click();
+    setWallpaperStatus('Wallpaper downloaded!');
+    setTimeout(() => setWallpaperStatus(null), 3500);
   };
 
   useEffect(() => {
