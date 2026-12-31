@@ -441,10 +441,10 @@ export function App() {
       }
       const photoH = 1220;
       if (useDefaultCrop) {
-        const sx = Math.round(img.naturalWidth * 0.20);
-        const sy = Math.round(img.naturalHeight * 0.13);
-        const sw = Math.round(img.naturalWidth * 0.60);
-        const sh = Math.round(img.naturalHeight * 0.54);
+        const sx = Math.round(img.naturalWidth * 0.25);
+        const sy = Math.round(img.naturalHeight * 0.16);
+        const sw = Math.round(img.naturalWidth * 0.50);
+        const sh = Math.round(img.naturalHeight * 0.46);
         ctx.drawImage(img, sx, sy, sw, sh, 0, 0, 1080, photoH);
       } else {
         const size = Math.min(img.naturalWidth, img.naturalHeight);
