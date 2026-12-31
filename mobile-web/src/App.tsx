@@ -109,6 +109,7 @@ const SAVED_STORAGE_KEY = 'amrtavani_mobile_saved_quotes';
 const SETTINGS_KEY = 'amrtavani_mobile_prefs';
 
 function toAmPm(time24: string): string {
+  if (!time24) return '';
   const parts = time24.trim().split(':');
   if (parts.length < 2) return time24;
   let h = parseInt(parts[0], 10);
@@ -119,6 +120,7 @@ function toAmPm(time24: string): string {
 }
 
 function formatWindowAmPm(win: string): string {
+  if (!win) return '';
   if (!win.includes('–') && !win.includes('-')) return toAmPm(win);
   const sep = win.includes('–') ? '–' : '-';
   const [a, b] = win.split(sep);
