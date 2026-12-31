@@ -458,7 +458,6 @@ export function App() {
       } catch {
         textStartY = 700;
       }
-    }
 
     const dateLabel = new Date().toLocaleDateString('en-US', {
       weekday: 'long',
