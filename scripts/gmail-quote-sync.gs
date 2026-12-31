@@ -23,22 +23,30 @@ function syncDailyQuoteEmails() {
     const messages = thread.getMessages();
     const msg = messages[messages.length - 1];
     const body = msg.getPlainBody() || '';
+    const html = msg.getBody() || '';
 
-    // Extract first quoted sentence or first non-empty paragraph
+    // Extract image URL from HTML body (Mailchimp mcusercontent or first non-tracking img)
+    const imgMatch = html.match(/<img[^>]+src=["'](https:\/\/mcusercontent\.com\/[^"']+)["']/i)
+      || html.match(/<img[^>]+src=["'](https?:\/\/[^"']+\.(?:jpg|jpeg|png|webp)[^"']*)["']/i);
+    let photoUrl = imgMatch ? imgMatch[1] : null;
+
+    // Extract quote text, ignoring Mailchimp footer
+    const cleanLines = body.split(/\r?\n/)
+      .map(l => l.trim())
+      .filter(l => l.length > 20 && !l.startsWith('Share the teachings') && !l.includes('eepurl.com') && !l.includes('View this email'));
     const quoteMatch = body.match(/[""]([^""\n]{15,500})[""]/);
-    const exactQuote = quoteMatch
+    const exactQuote = (quoteMatch && !quoteMatch[1].includes('Quote of the day'))
       ? quoteMatch[1].trim()
-      : body.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 20)[0] || '';
+      : cleanLines[0] || ('Quote of the day — ' + Utilities.formatDate(msg.getDate(), 'Asia/Kolkata', 'MMMM dd, yyyy'));
 
-    if (!exactQuote) continue;
-
-    // Upload first image attachment if present
-    let photoUrl = null;
-    const attachments = msg.getAttachments();
-    for (const att of attachments) {
-      if ((att.getContentType() || '').startsWith('image/')) {
-        photoUrl = uploadMedia_(token, att);
-        break;
+    // Upload first image attachment if no HTML image found
+    if (!photoUrl) {
+      const attachments = msg.getAttachments();
+      for (const att of attachments) {
+        if ((att.getContentType() || '').startsWith('image/')) {
+          photoUrl = uploadMedia_(token, att);
+          break;
+        }
       }
     }
 
