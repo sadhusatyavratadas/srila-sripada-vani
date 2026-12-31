@@ -114,7 +114,7 @@ public class AdminCmsController {
             s.setSourceType("BOOK");
             s.setInstitution("T.D. Singh Foundation");
             s.setLanguageCode("en");
-            s.setRightsStatus(RightsStatus.APPROVED);
+            s.setRightsStatus(RightsStatus.INSTITUTIONAL_PERMISSION_GRANTED);
             s.setAttributionText("His Divine Grace Bhaktisvarupa Damodara Swami (Dr. T. D. Singh)");
             return sourceRepository.save(s);
         });
