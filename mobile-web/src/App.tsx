@@ -540,7 +540,7 @@ export function App() {
     const locForG = SACRED_LOCATIONS[prefs.locIndex] || SACRED_LOCATIONS[0];
     const dpForG = computeDayPanchang(new Date().getFullYear(), new Date().getMonth() + 1, new Date().getDate(), locForG.lat, locForG.lon);
     const gPratah = timings?.pratahSandhyaWindow ? formatWindowAmPm(timings.pratahSandhyaWindow) : dpForG.sunrise;
-    const gMadhyahna = timings?.madhyahnaSandhyaWindow ? formatWindowAmPm(timings.madhyahnaSandhyaWindow) : dpForG.solarNoon;
+    const gMadhyahna = timings?.madhyahnaSandhyaWindow ? formatWindowAmPm(timings.madhyahnaSandhyaWindow) : dpForG.noon;
     const gSayam = timings?.sayamSandhyaWindow ? formatWindowAmPm(timings.sayamSandhyaWindow) : dpForG.sunset;
     {
       const gY = boxTop + boxH + 70;
