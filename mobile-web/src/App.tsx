@@ -254,7 +254,7 @@ export function App() {
   const [observanceNote, setObservanceNote] = useState<string | null>(null);
   const [panchang, setPanchang] = useState<PanchangSummary | null>(() => {
     const now = new Date();
-    const dp = computeDayPanchang(now.getFullYear(), now.getMonth() + 1, now.getDate(), 17.385, 78.4867);
+    const dp = computeDayPanchang(now.getFullYear(), now.getMonth(), now.getDate(), 17.385, 78.4867);
     return {
       paksha: dp.paksha,
       tithi: dp.tithi,
@@ -540,7 +540,7 @@ export function App() {
     }
 
     const locForG = SACRED_LOCATIONS[prefs.locIndex] || SACRED_LOCATIONS[0];
-    const dpForG = computeDayPanchang(new Date().getFullYear(), new Date().getMonth() + 1, new Date().getDate(), locForG.lat, locForG.lon);
+    const dpForG = computeDayPanchang(new Date().getFullYear(), new Date().getMonth(), new Date().getDate(), locForG.lat, locForG.lon);
     const gPratah = timings?.pratahSandhyaWindow ? formatWindowAmPm(timings.pratahSandhyaWindow) : dpForG.sunrise;
     const gMadhyahna = timings?.madhyahnaSandhyaWindow ? formatWindowAmPm(timings.madhyahnaSandhyaWindow) : dpForG.noon;
     const gSayam = timings?.sayamSandhyaWindow ? formatWindowAmPm(timings.sayamSandhyaWindow) : dpForG.sunset;
@@ -666,7 +666,7 @@ export function App() {
         setCurrentDateKey(nextKey);
         const loc = SACRED_LOCATIONS[prefs.locIndex] || SACRED_LOCATIONS[0];
         const now = new Date();
-        const dp = computeDayPanchang(now.getFullYear(), now.getMonth() + 1, now.getDate(), loc.lat, loc.lon);
+        const dp = computeDayPanchang(now.getFullYear(), now.getMonth(), now.getDate(), loc.lat, loc.lon);
         setPanchang({
           tithi: dp.tithi,
           paksha: dp.paksha,
