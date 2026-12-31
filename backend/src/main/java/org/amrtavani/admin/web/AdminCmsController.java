@@ -104,6 +104,28 @@ public class AdminCmsController {
         return saved;
     }
 
+    public record EmailIngestRequest(String exactQuote, String sourceTitle, String recordedDate, String photoUrl) {}
+
+    @PostMapping("/quotations/ingest-email")
+    public Quotation ingestEmailQuotation(@RequestBody EmailIngestRequest req, Authentication auth) {
+        ArchivalSource source = sourceRepository.findAll().stream().findFirst().orElseGet(() -> {
+            ArchivalSource s = new ArchivalSource();
+            s.setTitle(req.sourceTitle() != null ? req.sourceTitle() : "Daily Email Quote");
+            s.setSourceType(ArchivalSource.SourceType.BOOK);
+            s.setInstitution("T.D. Singh Foundation");
+            return sourceRepository.save(s);
+        });
+        Quotation q = new Quotation();
+        q.setSource(source);
+        q.setExactQuote(req.exactQuote());
+        q.setOriginalLanguage("en");
+        q.setPageReference(req.recordedDate());
+        q.setStatus(ContentStatus.PUBLISHED);
+        q.setPublishedAt(java.time.Instant.now());
+        q.setCreatedBy(parseAdminId(auth));
+        return quotationRepository.save(q);
+    }
+
     @PatchMapping("/quotations/{id}/transition")
     public ResponseEntity<Quotation> transitionQuotation(
         @PathVariable UUID id, @Valid @RequestBody TransitionRequest req, Authentication auth
