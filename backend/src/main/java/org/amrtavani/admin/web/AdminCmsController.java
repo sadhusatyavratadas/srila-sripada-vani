@@ -129,10 +129,12 @@ public class AdminCmsController {
         Quotation savedQ = quotationRepository.save(q);
         if (req.photoUrl() != null && !req.photoUrl().isBlank()) {
             Photograph p = new Photograph();
-            p.setImageUrl(req.photoUrl());
+            p.setSource(source);
+            p.setTitle("Quote of the day");
+            p.setStorageKey("email-" + System.currentTimeMillis());
+            p.setPublicUrl(req.photoUrl());
             p.setCaption("Quote of the day — " + (req.recordedDate() != null ? req.recordedDate() : ""));
             p.setStatus(WorkflowStatus.PUBLISHED);
-            p.setPublishedAt(java.time.Instant.now());
             p.setCreatedBy(parseAdminId(auth));
             photographRepository.save(p);
         }
