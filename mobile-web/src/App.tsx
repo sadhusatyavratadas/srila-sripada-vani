@@ -466,7 +466,7 @@ export function App() {
       day: 'numeric',
       month: 'long',
     }).toUpperCase();
-    ctx.fillStyle = '#E8DFD5';
+    ctx.fillStyle = '#3D1E14';
     ctx.font = '600 30px Georgia, serif';
     ctx.textAlign = 'center';
     ctx.fillText(`--  ${dateLabel}  --`, 540, textStartY);
@@ -500,15 +500,39 @@ export function App() {
     const boxTop = textStartY + 100;
     const lineH = 56;
     const boxH = lines.length * lineH + 64;
-    ctx.strokeStyle = 'rgba(232, 223, 213, 0.28)';
+    ctx.fillStyle = 'rgba(255, 248, 245, 0.72)';
+    ctx.fillRect(80, boxTop, 920, boxH);
+    ctx.strokeStyle = 'rgba(107, 52, 36, 0.28)';
     ctx.lineWidth = 2;
     ctx.strokeRect(80, boxTop, 920, boxH);
 
-    ctx.fillStyle = '#FAF6EE';
+    ctx.fillStyle = '#2C140C';
     let qY = boxTop + 62;
     for (const ln of lines) {
       ctx.fillText(ln, 540, qY);
       qY += lineH;
+    }
+
+    if (timings) {
+      const gY = boxTop + boxH + 70;
+      ctx.fillStyle = '#5A2D1E';
+      ctx.font = '600 22px sans-serif';
+      ctx.fillText('— GAYATRI —', 540, gY);
+      const cols = [
+        { label: 'Pratah', val: timings.pratahSandhyaWindow },
+        { label: 'Madhyahna', val: timings.madhyahnaSandhyaWindow },
+        { label: 'Sayam', val: timings.sayamSandhyaWindow },
+      ];
+      cols.forEach((c, idx) => {
+        const x = 90 + idx * 310;
+        ctx.fillStyle = 'rgba(255, 248, 245, 0.55)';
+        ctx.fillRect(x, gY + 24, 280, 96);
+        ctx.fillStyle = '#3D1E14';
+        ctx.font = '700 22px sans-serif';
+        ctx.fillText(c.label, x + 140, gY + 62);
+        ctx.font = '500 20px sans-serif';
+        ctx.fillText(c.val, x + 140, gY + 96);
+      });
     }
 
     ctx.fillStyle = '#B8A898';
