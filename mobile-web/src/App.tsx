@@ -472,7 +472,7 @@ export function App() {
     ctx.fillText(`--  ${dateLabel}  --`, 540, textStartY);
 
     if (panchang) {
-      ctx.fillStyle = '#CBBBA8';
+      ctx.fillStyle = '#3D1E14';
       ctx.font = '26px sans-serif';
       ctx.fillText(
         `${panchang.paksha.split(' ')[0]} paksa | ${panchang.tithi} | ${panchang.vaishnavaMonth} | ${panchang.gaurabdaYear}`,
@@ -513,15 +513,15 @@ export function App() {
       qY += lineH;
     }
 
-    if (timings) {
+    if (timings && timings.pratahSandhyaWindow) {
       const gY = boxTop + boxH + 70;
       ctx.fillStyle = '#5A2D1E';
       ctx.font = '600 22px sans-serif';
       ctx.fillText('— GAYATRI —', 540, gY);
       const cols = [
-        { label: 'Pratah', val: timings.pratahSandhyaWindow },
-        { label: 'Madhyahna', val: timings.madhyahnaSandhyaWindow },
-        { label: 'Sayam', val: timings.sayamSandhyaWindow },
+        { label: 'Pratah', val: formatWindowAmPm(timings.pratahSandhyaWindow) },
+        { label: 'Madhyahna', val: formatWindowAmPm(timings.madhyahnaSandhyaWindow) },
+        { label: 'Sayam', val: formatWindowAmPm(timings.sayamSandhyaWindow) },
       ];
       cols.forEach((c, idx) => {
         const x = 90 + idx * 310;
