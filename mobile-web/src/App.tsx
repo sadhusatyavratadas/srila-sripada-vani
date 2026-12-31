@@ -431,7 +431,9 @@ export function App() {
       let img: HTMLImageElement;
       let useDefaultCrop = false;
       try {
-        img = await loadImg(todayPhoto?.imageUrl || '/images/maharaj-quote-of-the-day.jpg');
+        const rawUrl = todayPhoto?.imageUrl || '/images/maharaj-quote-of-the-day.jpg';
+        const imgUrl = rawUrl.startsWith('http') ? `${API_BASE}/api/v1/public/proxy-image?url=${encodeURIComponent(rawUrl)}` : rawUrl;
+        img = await loadImg(imgUrl);
         useDefaultCrop = !todayPhoto?.imageUrl || todayPhoto.id === 'default-maharaj' || todayPhoto.imageUrl.includes('maharaj-quote-of-the-day');
       } catch {
         img = await loadImg('/images/maharaj-quote-of-the-day.jpg');

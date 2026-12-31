@@ -154,6 +154,27 @@ public class PublicDevotionalController {
     @org.springframework.beans.factory.annotation.Autowired
     private PhotoAssetRepository photoAssetRepo;
 
+    @GetMapping("/proxy-image")
+    public org.springframework.http.ResponseEntity<byte[]> proxyImage(@RequestParam String url) {
+        try {
+            if (!url.startsWith("https://")) {
+                return org.springframework.http.ResponseEntity.badRequest().build();
+            }
+            var conn = new java.net.URL(url).openConnection();
+            conn.setConnectTimeout(10000);
+            conn.setReadTimeout(10000);
+            try (var is = conn.getInputStream()) {
+                byte[] bytes = is.readAllBytes();
+                return org.springframework.http.ResponseEntity.ok()
+                    .header("Content-Type", conn.getContentType() != null ? conn.getContentType() : "image/jpeg")
+                    .header("Cache-Control", "public, max-age=86400")
+                    .body(bytes);
+            }
+        } catch (Exception e) {
+            return org.springframework.http.ResponseEntity.notFound().build();
+        }
+    }
+
     @GetMapping("/curated-today")
     @org.springframework.transaction.annotation.Transactional(readOnly = true)
     public java.util.Map<String, Object> getCuratedToday(
