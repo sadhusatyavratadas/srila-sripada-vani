@@ -48,18 +48,20 @@ public class AdminCmsController {
     private final ArchivalSourceRepository sourceRepository;
     private final QuotationRepository quotationRepository;
     private final PhotographRepository photographRepository;
+    private final PhotoAssetRepository photoAssetRepository;
     private final CategoryRepository categoryRepository;
     private final DailyScheduleRepository scheduleRepository;
     private final AuditLogRepository auditLogRepository;
 
     public AdminCmsController(
         ArchivalSourceRepository sourceRepository, QuotationRepository quotationRepository,
-        PhotographRepository photographRepository, CategoryRepository categoryRepository,
+        PhotographRepository photographRepository, PhotoAssetRepository photoAssetRepository, CategoryRepository categoryRepository,
         DailyScheduleRepository scheduleRepository, AuditLogRepository auditLogRepository
     ) {
         this.sourceRepository = sourceRepository;
         this.quotationRepository = quotationRepository;
         this.photographRepository = photographRepository;
+        this.photoAssetRepository = photoAssetRepository;
         this.categoryRepository = categoryRepository;
         this.scheduleRepository = scheduleRepository;
         this.auditLogRepository = auditLogRepository;
@@ -128,15 +130,10 @@ public class AdminCmsController {
         q.setCreatedBy(parseAdminId(auth));
         Quotation savedQ = quotationRepository.save(q);
         if (req.photoUrl() != null && !req.photoUrl().isBlank()) {
-            Photograph p = new Photograph();
-            p.setSource(source);
-            p.setTitle("Quote of the day");
-            p.setStorageKey("email-" + System.currentTimeMillis());
-            p.setPublicUrl(req.photoUrl());
-            p.setCaption("Quote of the day — " + (req.recordedDate() != null ? req.recordedDate() : ""));
-            p.setStatus(WorkflowStatus.PUBLISHED);
-            p.setCreatedBy(parseAdminId(auth));
-            photographRepository.save(p);
+            PhotoAsset pa = new PhotoAsset();
+            pa.setImageUrl(req.photoUrl());
+            pa.setCaption("Quote of the day — " + (req.recordedDate() != null ? req.recordedDate() : ""));
+            photoAssetRepository.save(pa);
         }
         return savedQ;
     }

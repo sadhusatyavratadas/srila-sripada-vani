@@ -182,17 +182,6 @@ public class PublicDevotionalController {
             var photos = photoAssetRepo.findAllByOrderByCreatedAtDesc();
             if (!photos.isEmpty()) {
                 photo = photos.get(0);
-            } else {
-                var p = photographRepository.findAll().stream()
-                    .filter(ph -> ph.getStatus() != null && "PUBLISHED".equals(ph.getStatus().name()))
-                    .sorted(java.util.Comparator.comparing(org.amrtavani.content.domain.Photograph::getCreatedAt, java.util.Comparator.nullsLast(java.util.Comparator.naturalOrder())).reversed())
-                    .findFirst()
-                    .orElse(null);
-                if (p != null) {
-                    photo = new PhotoAsset();
-                    photo.setImageUrl(p.getPublicUrl());
-                    photo.setCaption(p.getCaption());
-                }
             }
         }
 
