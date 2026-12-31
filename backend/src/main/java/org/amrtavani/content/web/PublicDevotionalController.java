@@ -176,6 +176,7 @@ public class PublicDevotionalController {
         } else {
             quote = quotationRepository.findAll().stream()
                 .filter(q -> q.getStatus() != null && "PUBLISHED".equals(q.getStatus().name()))
+                .sorted(java.util.Comparator.comparing(Quotation::getCreatedAt, java.util.Comparator.nullsLast(java.util.Comparator.naturalOrder())).reversed())
                 .findFirst()
                 .orElse(null);
             var photos = photoAssetRepo.findAllByOrderByCreatedAtDesc();
