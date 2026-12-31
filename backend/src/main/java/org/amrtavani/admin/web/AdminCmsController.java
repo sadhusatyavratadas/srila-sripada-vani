@@ -133,6 +133,8 @@ public class AdminCmsController {
             PhotoAsset pa = new PhotoAsset();
             pa.setImageUrl(req.photoUrl());
             pa.setCaption("Quote of the day — " + (req.recordedDate() != null ? req.recordedDate() : ""));
+            pa.setRightsStatus("APPROVED");
+            pa.setAttributionText("His Divine Grace Bhaktisvarupa Damodara Swami (Dr. T. D. Singh)");
             photoAssetRepository.save(pa);
         }
         return savedQ;
