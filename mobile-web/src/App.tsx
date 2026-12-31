@@ -415,7 +415,7 @@ export function App() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const bgHex = '#2C1E16';
+    const bgHex = '#D4ADA0';
     ctx.fillStyle = bgHex;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
