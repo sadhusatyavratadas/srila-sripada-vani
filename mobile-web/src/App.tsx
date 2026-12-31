@@ -827,6 +827,7 @@ const loadTodayAndArchive = async (qStr = '') => {
         </header>
 
         <main style={{ flex: 1, overflowY: 'auto', padding: '16px' }}>
+          <TabErrorBoundary onReset={() => setTab('today')}>
           {/* Vaiṣṇava Tithi & Town Strip */}
           {panchang && (
             <div style={{
@@ -1717,6 +1718,7 @@ const loadTodayAndArchive = async (qStr = '') => {
               ))}
             </div>
           )}
+          </TabErrorBoundary>
         </main>
 
         {/* 6-Tab Bottom Navigation */}
