@@ -141,6 +141,30 @@ function isWindowPassed(win: string): boolean {
   return now.getHours() * 60 + now.getMinutes() > h * 60 + m;
 }
 
+class TabErrorBoundary extends React.Component<{ children: React.ReactNode; onReset: () => void }, { error: Error | null }> {
+  constructor(props: { children: React.ReactNode; onReset: () => void }) {
+    super(props);
+    this.state = { error: null };
+  }
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+  render() {
+    if (this.state.error) {
+      return (
+        <div style={{ padding: '24px', textAlign: 'center', color: '#3D1E14' }}>
+          <div style={{ fontWeight: 700, marginBottom: '8px' }}>Could not load this tab</div>
+          <div style={{ fontSize: '12px', color: '#7D6E5D', marginBottom: '16px' }}>{this.state.error.message}</div>
+          <button onClick={() => { this.setState({ error: null }); this.props.onReset(); }} style={{ padding: '8px 18px', borderRadius: '999px', background: '#1B4332', color: '#fff', border: 'none', fontWeight: 600 }}>
+            Back to Today
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export function App() {
   const [tab, setTab] = useState<'today' | 'wallpaper' | 'archive' | 'bhajans' | 'panchang' | 'settings'>(() => {
     const saved = sessionStorage.getItem('sripadavani_active_tab');
