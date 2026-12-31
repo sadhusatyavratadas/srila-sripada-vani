@@ -126,7 +126,17 @@ public class AdminCmsController {
         q.setStatus(WorkflowStatus.PUBLISHED);
         q.setPublishedAt(java.time.Instant.now());
         q.setCreatedBy(parseAdminId(auth));
-        return quotationRepository.save(q);
+        Quotation savedQ = quotationRepository.save(q);
+        if (req.photoUrl() != null && !req.photoUrl().isBlank()) {
+            Photograph p = new Photograph();
+            p.setImageUrl(req.photoUrl());
+            p.setCaption("Quote of the day — " + (req.recordedDate() != null ? req.recordedDate() : ""));
+            p.setStatus(WorkflowStatus.PUBLISHED);
+            p.setPublishedAt(java.time.Instant.now());
+            p.setCreatedBy(parseAdminId(auth));
+            photographRepository.save(p);
+        }
+        return savedQ;
     }
 
     @PatchMapping("/quotations/{id}/transition")
