@@ -1226,18 +1226,6 @@ const loadTodayAndArchive = async (qStr = '') => {
                 </div>
               )}
 
-              {timings && (
-                <div style={cardStyle}>
-                  <div style={{ fontFamily: "'Noto Serif', serif", fontSize: '15px', fontWeight: 600, color: activePalette.accent, marginBottom: '8px' }}>
-                    Gayatri Windows ({SACRED_LOCATIONS[prefs.locIndex].name})
-                  </div>
-                  <TimingRow label="Brahma Muhurta" value={toAmPm(timings.brahmaMuhurtaStart)} accent={activePalette.accent} />
-                  <TimingRow label="Prātaḥ Sandhyā" value={formatWindowAmPm(timings.pratahSandhyaWindow)} accent={activePalette.accent} />
-                  <TimingRow label="Madhyāhna Sandhyā" value={formatWindowAmPm(timings.madhyahnaSandhyaWindow)} accent={activePalette.accent} />
-                  <TimingRow label="Sāyaṁ Sandhyā" value={formatWindowAmPm(timings.sayamSandhyaWindow)} accent={activePalette.accent} />
-                </div>
-              )}
-
               <div style={{ ...cardStyle }}>
                   {(() => {
                     const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
