@@ -537,15 +537,20 @@ export function App() {
       qY += lineH;
     }
 
-    if (timings && timings.pratahSandhyaWindow) {
+    const locForG = SACRED_LOCATIONS[prefs.locIndex] || SACRED_LOCATIONS[0];
+    const dpForG = computeDayPanchang(new Date().getFullYear(), new Date().getMonth() + 1, new Date().getDate(), locForG.lat, locForG.lon);
+    const gPratah = timings?.pratahSandhyaWindow ? formatWindowAmPm(timings.pratahSandhyaWindow) : dpForG.sunrise;
+    const gMadhyahna = timings?.madhyahnaSandhyaWindow ? formatWindowAmPm(timings.madhyahnaSandhyaWindow) : dpForG.solarNoon;
+    const gSayam = timings?.sayamSandhyaWindow ? formatWindowAmPm(timings.sayamSandhyaWindow) : dpForG.sunset;
+    {
       const gY = boxTop + boxH + 70;
       ctx.fillStyle = '#5A2D1E';
       ctx.font = '600 22px sans-serif';
       ctx.fillText('— GAYATRI —', 540, gY);
       const cols = [
-        { label: 'Pratah', val: formatWindowAmPm(timings.pratahSandhyaWindow) },
-        { label: 'Madhyahna', val: formatWindowAmPm(timings.madhyahnaSandhyaWindow) },
-        { label: 'Sayam', val: formatWindowAmPm(timings.sayamSandhyaWindow) },
+        { label: 'Pratah', val: gPratah },
+        { label: 'Madhyahna', val: gMadhyahna },
+        { label: 'Sayam', val: gSayam },
       ];
       cols.forEach((c, idx) => {
         const x = 90 + idx * 310;
