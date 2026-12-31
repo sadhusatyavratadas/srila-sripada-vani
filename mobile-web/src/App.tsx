@@ -620,9 +620,51 @@ export function App() {
 
   const API_BASE = 'https://srila-sripada-vani-api.onrender.com';
 
+const SUPABASE_URL = 'https://bsgfernznujhahzuaxnh.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJzZ2Zlcm56bnVqaGFoenVheG5oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg3MTg1MzksImV4cCI6MjExNDI5NDUzOX0.-9TbgwMgOwHHYapRcpSkybZttH2ukefaxS9zSInln8o';
+
 const loadTodayAndArchive = async (qStr = '') => {
     setLoading(true);
     try {
+      const sbRes = await fetch(
+        `${SUPABASE_URL}/rest/v1/daily_quotes?select=*&order=quote_date.desc&limit=30`,
+        { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } }
+      );
+      if (sbRes.ok) {
+        const rows = await sbRes.json();
+        if (Array.isArray(rows) && rows.length > 0) {
+          const mapped: Quotation[] = rows.map((r: { id: string; exact_quote: string; source_title?: string; quote_date?: string }) => ({
+            id: r.id,
+            exactQuote: r.exact_quote,
+            originalLanguage: 'en',
+            englishTranslation: null,
+            contextualNote: null,
+            pageReference: r.quote_date || null,
+            audioUrl: null,
+            clipStartSec: null,
+            clipEndSec: null,
+            sourceTitle: r.source_title || 'Daily Email Quote',
+            sourceInstitution: 'T.D. Singh Foundation',
+            recordedDate: r.quote_date || null,
+            locationRecorded: null,
+          }));
+          setArchiveQuotes(mapped);
+          if (!qStr.trim()) {
+            setTodayQuote(mapped[0]);
+            if (rows[0].photo_url) {
+              setTodayPhoto({
+                id: rows[0].id,
+                imageUrl: rows[0].photo_url,
+                caption: `Quote of the day — ${rows[0].quote_date || ''}`,
+                locationTaken: null,
+                attributionText: 'His Divine Grace Bhaktisvarupa Damodara Swami (Dr. T. D. Singh)',
+              });
+            }
+            setLoading(false);
+            return;
+          }
+        }
+      }
       const url = qStr.trim()
         ? `${API_BASE}/api/v1/public/quotations?q=${encodeURIComponent(qStr.trim())}&size=30`
         : `${API_BASE}/api/v1/public/quotations?size=30`;
