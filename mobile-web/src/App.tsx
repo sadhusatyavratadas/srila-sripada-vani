@@ -953,7 +953,7 @@ const loadTodayAndArchive = async (qStr = '') => {
                 {prefs.showGayatriOnToday && timings && (
                   <div style={{ ...cardStyle, marginTop: '12px', padding: '12px 14px' }}>
                     <div style={{ fontSize: '11px', fontWeight: 700, color: activePalette.accent, marginBottom: '6px' }}>
-                      GAYATRI TIMES - {SACRED_LOCATIONS[prefs.locIndex].name.toUpperCase()}
+                      GAYATRI TIMES - {(prefs.customLocation?.name || SACRED_LOCATIONS[prefs.locIndex].name).toUpperCase()}
                     </div>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px', fontSize: '11px', textAlign: 'center' }}>
                       <div style={{ background: activePalette.bg, padding: '6px', borderRadius: '8px' }}>
