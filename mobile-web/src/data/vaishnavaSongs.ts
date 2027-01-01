@@ -298,4 +298,40 @@ export const VAISHNAVA_SONGS: VaishnavaSong[] = [
       },
     ],
   },
+  {
+    id: 'gaura-arati',
+    title: 'Gaura Arati (Jaya Jaya Goracander)',
+    category: 'Arati',
+    author: 'Srila Bhaktivinoda Thakura',
+    verses: [
+      {
+        sanskrit: '(1)\n(kiba) jaya jaya goracander aratiko sobha\njahnavi-tata-vane jaga-mana-lobha\njaga-jana-mana-lobha\n\n(First Refrain) gauranger arotik sobha jaga-jana-mana-lobha',
+        translation: 'All glories, all glories to the beautiful arati ceremony of Lord Caitanya! This Gaura-arati is taking place in a grove on the banks of the Jahnavi (Ganges) and is attracting the minds of all living entities in the universe.',
+      },
+      {
+        sanskrit: '(2)\ndakhine nitaicand, bame gadadhara\nnikate adwaita, srinivasa chatra-dhara',
+        translation: 'On Lord Caitanya\'s right side is Lord Nityananda, and on His left is Sri Gadadhara. Nearby stands Sri Advaita, and Srivasa Thakura is holding an umbrella over Lord Caitanya\'s head.',
+      },
+      {
+        sanskrit: '(3)\nbosiyache goracand ratna-simhasane\narati koren brahma-adi deva-gane',
+        translation: 'Lord Caitanya has sat down upon a jeweled throne, and the demigods, headed by Lord Brahma, perform the arati ceremony.',
+      },
+      {
+        sanskrit: '(4)\nnarahari-adi kori\' camara dhulaya\nsanjaya-mukunda-basu-ghosh-adi gaya',
+        translation: 'Narahari Sarakara and other associates fan Him with camaras, and devotees headed by Sanjaya Pandita, Mukunda Datta, and Vasu Ghosha sing sweet kirtana.',
+      },
+      {
+        sanskrit: '(5)\nsankha baje ghanta baje baje karatala\nmadhura mridanga baje parama rasala\n\n(Second Refrain) sankha baje ghanta baje madhur madhur madhur baje',
+        translation: 'Conchshells, bells, and karatalas resound, and the mridangas play very sweetly. This kirtana music is supremely sweet and relishable to hear.',
+      },
+      {
+        sanskrit: '(6)\nbahu-koti candra jini\' vadana ujjvala\ngala-dese bana-mala kore jhalamala',
+        translation: 'The brilliance of Lord Caitanya\'s face conquers millions upon millions of moons, and the garland of forest flowers around His neck shines.',
+      },
+      {
+        sanskrit: '(7)\nsiva-suka-narada preme gada-gada\nbhakativinoda dekhe gorara sampada',
+        translation: 'Lord Siva, Sukadeva Gosvami, and Narada Muni are all there, and their voices are choked with the ecstasy of transcendental love. Thus Bhaktivinoda Thakura envisions the glory of Lord Sri Caitanya Mahaprabhu.',
+      },
+    ],
+  },
 ];
