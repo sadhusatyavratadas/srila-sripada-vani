@@ -334,4 +334,100 @@ export const VAISHNAVA_SONGS: VaishnavaSong[] = [
       },
     ],
   },
+  {
+    id: 'ten-offenses',
+    title: 'The Ten Offenses to the Holy Name',
+    category: 'Pranama',
+    author: 'Vyasadeva (Padma Purana)',
+    verses: [
+      {
+        sanskrit: '1) To blaspheme the devotees who have dedicated their lives for propagating the holy name of the Lord.\n2) To consider the names of demigods like Lord Shiva or Lord Brahma to be equal to or independent of the name of Lord Vishnu.\n3) To disobey the orders of the spiritual master.\n4) To blaspheme the Vedic scriptures or scriptures in pursuance to the Vedic version.\n5) To consider the glories of chanting Hare Krishna to be an imagination.\n6) To give some interpretations to the holy name of the Lord.\n7) To commit sinful activities on the strength of the holy name.\n8) To consider the chanting of Hare Krishna as one of the auspicious ritualistic activities offered in the Vedas as fruitive activities (Karma kanda).\n9) To instruct a faithless person about the glories of the holy name.\n10) To not have complete faith in the chanting of the holy name and to maintain material attachments, even after understanding so many instructions on this matter. It is also an offense to be inattentive while chanting.',
+        translation: 'vancha-kalpatarubhyas ca krpa-sindhubhya eva ca / patitanam pavanebhyo vaisnavebhyo namo namah',
+      },
+    ],
+  },
+  {
+    id: 'jaya-radha-madhava',
+    title: 'Jaya Radha Madhava',
+    category: 'Bhajana',
+    author: 'Srila Bhaktivinoda Thakura',
+    verses: [
+      {
+        sanskrit: '(jaya) radha-madhava (jaya) kunja-bihari\n(jaya) gopi-jana-vallabha (jaya) giri-vara-dhari\n(jaya) jasoda-nandana, (jaya) braja-jana-ranjana,\n(jaya) jamuna-tira-vana-cari',
+        translation: 'Krsna is the lover of Radha. He displays many amorous pastimes in the groves of Vrndavana, He is the lover of the cowherd maidens of Vraja, and the holder of the great hill named Govardhana. He is the beloved son of mother Yasoda, the delighter of the inhabitants of Vraja, and He wanders in the forests along the banks of the River Yamuna!',
+      },
+    ],
+  },
+  {
+    id: 'maha-prasade-govinde',
+    title: 'Maha Prasade Govinde',
+    category: 'Pranama',
+    author: 'Vyasadeva (Skanda Purana)',
+    verses: [
+      {
+        sanskrit: 'maha-prasade govinde\nnama-brahmani vaisnave\nsvalpa-punyavatam rajan\nvisvaso naiva jayate',
+        translation: 'O king, for those who have amassed very few pious activities, their faith in maha-prasada, in Sri Govinda, in the Holy Name and in the Vaisnava is never born.',
+      },
+    ],
+  },
+  {
+    id: 'sarira-avidya-jala',
+    title: 'Sarira Avidya Jala (Prasada Sevaya)',
+    category: 'Bhajana',
+    author: 'Srila Bhaktivinoda Thakura',
+    verses: [
+      {
+        sanskrit: '(1)\nbhai-re!\nsarira abidya-jal, jodendriya tahe kal,\njive phele visaya-sagore\nta\'ra madhye jihwa ati, lobhamoy sudurmati,\nta\'ke jeta kathina samsare\n(2)\nkrsna baro doyamoy, koribare jihwa jay,\nswa-prasad-anna dilo bhai\nsei annamrta pao, radha-krsna-guna gao,\npreme dako caitanya-nitai',
+        translation: '1) O brothers! This material body is a network of ignorance, and the senses are one\'s deadly enemies. Among the senses, the tongue is the most voracious and verily wicked; it is very difficult to conquer the tongue in this world.\n2) O brothers! Lord Krsna is very merciful—just to control the tongue He has given us the remnants of His own food! Now please eat these nectarean grains while singing the glories of Sri Sri Radha and Krsna, and in love call out "Caitanya! Nitai!"',
+      },
+    ],
+  },
+  {
+    id: 'udilo-aruna-puraba-bhage',
+    title: 'Udilo Aruna Puraba Bhage (Arunodaya Kirtana)',
+    category: 'Bhajana',
+    author: 'Srila Bhaktivinoda Thakura',
+    verses: [
+      {
+        sanskrit: '(1)\nudilo aruna puraba-bhage,\ndwija-mani gora amani jage,\nbhakata-samuha loiya sathe,\ngela nagara-braje\n(2)\n\'tathai tathai bajalo khol,\nghana ghana tahe jhajera rol,\npreme dhala dhala sonara anga,\ncarane nupura baje\n(3)\nmukunda madhava yadava hari,\nbolena bolo re vadana bhori\',\nmiche nida-base gelo re rati,\ndivasa sarira-saje\n(4)\nemana durlabha manava-deho,\npaiya ki koro bhava na keho,\nebe na bhajile yasoda-suta,\ncarame poribe laje',
+        translation: 'When the rising sun appeared in the East, the jewel of the twice-born, Lord Gaurasundara, awakened, and, taking His devotees with Him, He went all over the countryside towns and villages.',
+      },
+    ],
+  },
+  {
+    id: 'jiv-jago-jiv-jago',
+    title: 'Jiv Jago Jiv Jago',
+    category: 'Bhajana',
+    author: 'Srila Bhaktivinoda Thakura',
+    verses: [
+      {
+        sanskrit: '(1) jiv jago, jiv jago, gauracanda bole / kota nidra yao maya-pisacira kole\n(2) bhajibo boliya ese somsara-bhitore / bhuliya rohile tumi avidyara bhore\n(3) tomare loite ami hoinu avatara / ami vina bandhu ara ke ache tomara\n(4) enechi ausadhi maya nasibaro lagi\' / hari-nama maha-mantra lao tumi magi\'\n(5) bhakativinoda prabhu-carane podiya / sei hari-nama-mantra loilo magiya',
+        translation: 'Lord Gauranga is calling, "Wake up, sleeping souls! How long will you sleep in the lap of the witch called Maya? I have brought the medicine that will wipe out the disease of illusion—take this Hare Krsna maha-mantra!"',
+      },
+    ],
+  },
+  {
+    id: 'adharam-madhuram',
+    title: 'Adharam Madhuram (Madhurastakam)',
+    category: 'Bhajana',
+    author: 'Sri Vallabhacarya',
+    verses: [
+      {
+        sanskrit: '(1) adharam madhuram vadanam madhuram / nayanam madhuram hasitam madhuram / hrdayam madhuram gamanam madhuram / madhuradhi-pater akhilam madhuram\n(2) vacanam madhuram caritam madhuram / vasanam madhuram valitam madhuram / calitam madhuram bhramitam madhuram / madhuradhi-pater akhilam madhuram\n(3) venur madhuro renur madhurah / panir madhurah padau madhurau / nrtyam madhuram sakhyam madhuram / madhuradhi-pater akhilam madhuram',
+        translation: 'His lips are sweet, His face is sweet, His eyes are sweet, His smile is sweet, His heart is sweet, His gait is sweet—Everything is sweet about the Emperor of sweetness!',
+      },
+    ],
+  },
+  {
+    id: 'hari-haraye-namah',
+    title: 'Hari Haraye Namah Krsna Yadavaya Namah',
+    category: 'Bhajana',
+    author: 'Narottama Das Thakura',
+    verses: [
+      {
+        sanskrit: '(1) hari haraye namah krsna yadavaya namah / yadavaya madhavaya kesavaya namah\n(2) gopala govinda rama sri-madhusudana / giridhari gopinatha madana-mohana\n(3) sri-caitanya-nityananda sri-advaita-sita / hari guru vaisnaba bhagavata gita\n(4) sri-rupa sanatana bhatta-raghunatha / sri-jiva gopala-bhatta dasa-raghunatha\n(5) ei chay gosair kori carana vandan / jaha hoite bighna-nas abhista-puran',
+        translation: 'Hari! Obeisances to Lord Hari, unto Krsna, and Yadava. All glories to Srila Rupa Goswami, Sanatana Goswami, Raghunatha Bhatta Goswami, Jiva Goswami, Gopala Bhatta Goswami, and Raghunatha Dasa Goswami!',
+      },
+    ],
+  },
 ];
